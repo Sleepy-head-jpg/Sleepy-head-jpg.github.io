@@ -1,446 +1,562 @@
 <!DOCTYPE html>
 <html lang="en">
-  
 <head>
-  <meta charset="UTF-8"/>
+  <meta charset="UTF-8" />
   <title>Sandeep Kumar</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦥</text></svg>">
-  <link href="https://fonts.googleapis.com/css2?family=Betania+Patmos&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@300&display=swap" rel="stylesheet"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
   <style>
-    /* ── DESIGN SYSTEM ──────────────────────────────
-       3 fonts, used consistently everywhere:
-       --fd  Playfair Display → titles, headings, names, blockquotes
-       --fb  Source Serif 4  → body text, descriptions, paragraphs
-       --fm  DM Mono         → labels, nav, tags, dates, buttons, captions
-
-       Colours:
-       --rose   #e6dada  dusty rose — used as gradient start, accent
-       --teal   #274046  deep teal  — used as gradient end, dark base
-       --bg     #141c1e  near-black with teal undertone — all sections below hero
-       --surface #1c2729  slightly lighter for cards / bands
-       --text   #d8d0cc  warm off-white body text
-       --dim    #7a8c8e  muted teal-grey — labels, dates
-       --gold   #c4922a  accent — links, active states
-    ──────────────────────────────────────────────── */
     :root {
-      --rose:    #e6dada;
-      --teal:    #274046;
-      --bg:      #141c1e;
-      --surface: #1c2729;
-      --text:    #d8d0cc;
-      --dim:     #7a8c8e;
-      --gold:    #c4922a;
+      --paper:  #F5F2E9;
+      --forest: #263E33;
+      --moss:   #829078;
+      --earth:  #A66D43;
+      --ink:    #262824;
+      --surface:#ECE7DA;
+      --muted:  #5C6358;
+      --rule:   rgba(38, 62, 51, 0.14);
       --fd: 'Playfair Display', Georgia, serif;
       --fb: 'Source Serif 4', Georgia, serif;
       --fm: 'DM Mono', monospace;
-      --max: 1100px;
-      --nav: 60px;
+      --max: 1080px;
+      --nav: 62px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--bg);
-      color: var(--text);
+      background: var(--paper);
+      color: var(--ink);
       font-family: var(--fb);
       font-weight: 300;
-      line-height: 1.75;
+      font-size: 1.02rem;
+      line-height: 1.8;
       overflow-x: hidden;
     }
+
     a { color: inherit; text-decoration: none; }
 
     /* ── NAV ── */
     nav {
-      position: sticky; top: 0; z-index: 100;
+      position: sticky;
+      top: 0;
+      z-index: 100;
       height: var(--nav);
-      background: rgba(20,28,30,0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(230,218,218,0.08);
-      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(245, 242, 233, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       padding: 0 2.5rem;
     }
+
     .nav-name {
-      font-family: 'Betania Patmos', cursive;
-      font-size: 1.2rem; color: var(--rose);
-      letter-spacing: 0.02em;
+      font-family: var(--fd);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--forest);
+      letter-spacing: 0.01em;
     }
-    .nav-links { list-style: none; display: flex; gap: 1.8rem; }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.75rem;
+    }
+
     .nav-links a {
-      font-family: var(--fm); font-size: 0.72rem;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--dim);
-      border-bottom: 1px solid transparent; padding-bottom: 2px;
-      transition: color .2s, border-color .2s;
-    }
-    .nav-links a:hover { color: var(--rose); }
-    .nav-links a.active { color: var(--rose); border-bottom-color: var(--rose); }
-    .hamburger { display: none; cursor: pointer; font-size: 1.3rem; color: var(--dim); }
-
-    /* ── HERO ──
-       Gradient: rose top-left → teal bottom-right.
-       Fades into --bg at the bottom via the ::after overlay.
-       Name + bio on left, slideshow on right.
-    */
-    .hero {
-      min-height: 100vh;
-      background:
-        linear-gradient(160deg, #e6dada 0%, #b8a8b0 25%, #4a6068 60%, #274046 100%);
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      padding: 5rem 2.5rem 4rem;
-      gap: 4rem;
-      max-width: 100%;
-    }
-    /* fade hero bottom into --bg so the transition is seamless */
-    .hero::after {
-      content: '';
-      position: absolute; bottom: 0; left: 0; right: 0;
-      height: 180px;
-      background: linear-gradient(to bottom, transparent, var(--bg));
-      pointer-events: none;
-    }
-
-    .hero-left { position: relative; z-index: 2; animation: fadeUp .9s ease both; }
-    .hero-eyebrow {
-      font-family: var(--fm); font-size: 0.68rem;
-      letter-spacing: 0.22em; text-transform: uppercase;
-      color: rgba(230,218,218,0.5); margin-bottom: 1rem;
-    }
-    .hero-name {
-      font-family: 'Betania Patmos', cursive;
-      font-size: clamp(2.6rem, 5vw, 4rem);
-      color: #f5f0ee;
-      font-weight: 400; line-height: 1.1; margin-bottom: 1.1rem;
-    }
-    .hero-bio {
-      font-family: var(--fb);
-      font-size: 1rem; color: rgba(245,240,238,0.75);
-      line-height: 1.85; max-width: 420px; margin-bottom: 2rem;
-    }
-    .hero-bio em { font-style: italic; color: rgba(245,240,238,0.95); }
-    .cv-link {
-      font-family: var(--fm); font-size: 0.74rem; letter-spacing: 0.1em;
+      font-family: var(--fm);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(230,218,218,0.7);
-      border-bottom: 1px solid rgba(230,218,218,0.35);
-      padding-bottom: 2px; transition: color .2s, border-color .2s;
+      color: var(--muted);
+      border-bottom: 1px solid transparent;
+      padding-bottom: 3px;
+      transition: color 0.2s, border-color 0.2s;
     }
-    .cv-link:hover { color: #f5f0ee; border-bottom-color: #f5f0ee; }
 
-    /* ── SLIDESHOW (hero right) ── */
-    .hero-right { position: relative; z-index: 2; animation: fadeUp .9s ease .2s both; }
-    .slideshow {
-      width: 100%; aspect-ratio: 4/5;
-      overflow: hidden; position: relative;
-      border: 1px solid rgba(230,218,218,0.15);
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--forest);
+      border-bottom-color: var(--earth);
     }
-    .slide {
-      position: absolute; inset: 0;
-      background-size: cover; background-position: center;
-      opacity: 0; transition: opacity 1.2s ease;
-    }
-    .slide.active { opacity: 1; }
-    /* placeholder gradients — replace with real photos */
-    .sl1 { background: linear-gradient(160deg,#1a2e1b,#3d5c3f); }
-    .sl2 { background: linear-gradient(160deg,#1a2838,#2c5a6e); }
-    .sl3 { background: linear-gradient(160deg,#2e2218,#6b4a2c); }
-    .sl4 { background: linear-gradient(160deg,#1e2a2e,#3a6068); }
-    .slide-caption {
-      position: absolute; bottom: 0; left: 0; right: 0;
-      padding: 1.25rem 1.5rem;
-      background: linear-gradient(to top,rgba(0,0,0,0.65),transparent);
-      font-family: var(--fm); font-size: 0.63rem; letter-spacing: 0.12em;
-      text-transform: uppercase; color: rgba(255,255,255,0.55);
-      opacity: 0; transition: opacity 1.2s ease;
-    }
-    .slide.active .slide-caption { opacity: 1; }
-    .slide-dots { display: flex; gap: 5px; justify-content: center; margin-top: 0.7rem; }
-    .gdot {
-      width: 5px; height: 5px; border-radius: 50%;
-      background: rgba(230,218,218,0.2); border: none;
-      cursor: pointer; transition: background .25s; padding: 0;
-    }
-    .gdot.on { background: var(--rose); }
 
-    /* ── INTRO BAND ── */
-    .intro {
-      background: var(--surface);
-      border-top: 1px solid rgba(230,218,218,0.06);
-      border-bottom: 1px solid rgba(230,218,218,0.06);
-      padding: 4.5rem 2.5rem;
+    .hamburger {
+      display: none;
+      cursor: pointer;
+      font-size: 1.25rem;
+      color: var(--forest);
     }
-    .intro-inner { max-width: 760px; margin: 0 auto; }
-    .intro-greeting {
+
+    /* ── HERO ── */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 4.5rem 2.5rem 4rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--fm);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--earth);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-name {
       font-family: var(--fd);
-      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
-      color: var(--rose); font-weight: 400;
-      margin-bottom: 1.25rem; line-height: 1.3;
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.12;
+      color: var(--forest);
+      margin-bottom: 1rem;
     }
-    .intro-greeting em { font-style: italic; }
-    .intro-p {
+
+    .hero-tagline {
+      font-family: var(--fd);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--muted);
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-summary {
       font-family: var(--fb);
-      font-size: 0.97rem; color: var(--text);
-      line-height: 1.85; margin-bottom: 1rem;
-    }
-    .intro-nav { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.75rem; }
-    .nav-chip {
-      font-family: var(--fm); font-size: 0.7rem;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--dim);
-      border-bottom: 1px solid var(--dim); padding-bottom: 2px;
-      transition: color .2s, border-color .2s;
-    }
-    .nav-chip:hover { color: var(--rose); border-bottom-color: var(--rose); }
-
-    /* ── UPDATES ── */
-    .updates {
-      background: var(--bg);
-      border-bottom: 1px solid rgba(230,218,218,0.06);
-      padding: 4rem 2.5rem;
-    }
-    .updates-inner { max-width: var(--max); margin: 0 auto; }
-    .sec-label {
-      font-family: var(--fm); font-size: 0.68rem;
-      letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--dim); margin-bottom: 0.5rem;
-    }
-    .sec-title {
-      font-family: var(--fd);
-      font-size: clamp(1.3rem, 2vw, 1.75rem);
-      color: var(--rose); font-weight: 400; font-style: italic;
+      font-size: 1rem;
+      color: var(--ink);
+      max-width: 500px;
       margin-bottom: 2rem;
     }
-    .update-list { list-style: none; }
-    .update-item {
-      display: grid; grid-template-columns: 90px 1fr;
-      gap: 1.5rem; padding: 1rem 0;
-      border-bottom: 1px solid rgba(230,218,218,0.06);
-      font-family: var(--fb); font-size: 0.9rem;
-      color: #a09898; line-height: 1.65;
-    }
-    .update-item:last-child { border-bottom: none; }
-    .u-date {
-      font-family: var(--fm); font-size: 0.68rem;
-      color: var(--dim); letter-spacing: 0.05em; padding-top: 0.15rem;
-    }
-    .update-item strong { color: var(--text); }
 
-    /* ── ANECDOTE ── */
-    .anecdote {
-      background: var(--teal);
-      padding: 5rem 2.5rem;
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
     }
-    .anecdote-inner { max-width: 680px; margin: 0 auto; text-align: center; }
-    .anecdote .sec-label { color: rgba(230,218,218,0.3); }
-    .anecdote blockquote {
+
+    .primary-link {
+      font-family: var(--fm);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--paper);
+      background: var(--forest);
+      padding: 0.65rem 1.2rem;
+      border: 1px solid var(--forest);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .primary-link:hover {
+      background: transparent;
+      color: var(--forest);
+    }
+
+    .text-link {
+      font-family: var(--fm);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--forest);
+      border-bottom: 1px solid var(--moss);
+      padding-bottom: 2px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .text-link:hover {
+      color: var(--earth);
+      border-bottom-color: var(--earth);
+    }
+
+    /* ── SLIDESHOW ── */
+    .slideshow {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .slide.active { opacity: 1; }
+    .sl1 { background: linear-gradient(160deg, #263E33, #829078); }
+    .sl2 { background: linear-gradient(160deg, #354E42, #A66D43); }
+    .sl3 { background: linear-gradient(160deg, #262824, #829078); }
+    .sl4 { background: linear-gradient(160deg, #263E33, #5C6358); }
+
+    .slide-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1rem 1.25rem;
+      background: linear-gradient(to top, rgba(38, 40, 36, 0.78), transparent);
+      font-family: var(--fm);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      color: var(--paper);
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .slide.active .slide-caption { opacity: 1; }
+
+    .slide-dots {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 0.75rem;
+    }
+
+    .gdot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(38, 62, 51, 0.22);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.2s;
+    }
+
+    .gdot.on { background: var(--earth); }
+
+    /* ── SECTIONS ── */
+    .band {
+      border-top: 1px solid var(--rule);
+      padding: 4rem 2.5rem;
+    }
+
+    .band-alt {
+      background: var(--surface);
+    }
+
+    .band-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .band-inner-wide {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .sec-label {
+      font-family: var(--fm);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--earth);
+      margin-bottom: 0.45rem;
+    }
+
+    .sec-title {
       font-family: var(--fd);
-      font-size: clamp(1.1rem, 2.2vw, 1.65rem);
-      font-style: italic; color: var(--rose); line-height: 1.6;
-      margin: 1.5rem 0 1rem; position: relative;
+      font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+      font-weight: 400;
+      color: var(--forest);
+      margin-bottom: 1.5rem;
     }
-    .anecdote blockquote::before {
-      content: '\201C'; font-size: 5rem;
-      color: rgba(230,218,218,0.12);
-      position: absolute; top: -1.2rem; left: -1rem;
-      font-family: var(--fd); line-height: 1;
+
+    .body-p {
+      margin-bottom: 1.1rem;
+      color: var(--ink);
     }
-    .anecdote-meta {
-      font-family: var(--fm); font-size: 0.72rem;
-      color: rgba(230,218,218,0.35); margin-bottom: 2rem;
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
     }
-    .gold-link {
-      font-family: var(--fm); font-size: 0.76rem; letter-spacing: 0.08em;
-      color: var(--gold); border-bottom: 1px solid var(--gold);
-      padding-bottom: 2px; transition: opacity .2s;
+
+    /* ── UPDATES ── */
+    .update-list { list-style: none; }
+
+    .update-item {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 1.5rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.96rem;
     }
-    .gold-link:hover { opacity: 0.7; }
+
+    .update-item:last-child { border-bottom: none; }
+
+    .u-date {
+      font-family: var(--fm);
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding-top: 0.15rem;
+    }
+
+    /* ── FIELD NOTE EXCERPT ── */
+    .note-box {
+      background: var(--forest);
+      color: var(--paper);
+      padding: 4rem 2.5rem;
+    }
+
+    .note-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .note-box .sec-label { color: var(--moss); }
+
+    .note-box blockquote {
+      font-family: var(--fd);
+      font-style: italic;
+      font-size: clamp(1.15rem, 2vw, 1.55rem);
+      line-height: 1.65;
+      color: var(--paper);
+      margin: 1rem 0 1rem;
+    }
+
+    .note-meta {
+      font-family: var(--fm);
+      font-size: 0.72rem;
+      color: rgba(245, 242, 233, 0.7);
+      margin-bottom: 1.5rem;
+    }
+
+    .light-link {
+      font-family: var(--fm);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--paper);
+      border-bottom: 1px solid var(--moss);
+      padding-bottom: 2px;
+    }
+
+    .light-link:hover { border-bottom-color: var(--paper); }
 
     /* ── FOOTER ── */
     footer {
-      background: #0e1517;
-      padding: 2.5rem 2.5rem 1.5rem;
-      border-top: 1px solid rgba(230,218,218,0.06);
-    }
-    .footer-inner {
-      max-width: var(--max); margin: 0 auto;
-      display: flex; justify-content: space-between;
-      align-items: flex-start; gap: 2rem; flex-wrap: wrap;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid rgba(230,218,218,0.06);
-    }
-    .footer-name {
-      font-family: var(--fd); font-size: 0.95rem;
-      color: var(--rose); display: block; margin-bottom: 0.2rem;
-    }
-    .footer-sub { font-family: var(--fm); font-size: 0.68rem; color: var(--dim); }
-    .footer-links { display: flex; gap: 1.25rem; flex-wrap: wrap; align-items: center; }
-    .footer-links a {
-      font-family: var(--fm); font-size: 0.7rem;
-      color: var(--dim); transition: color .2s;
-    }
-    .footer-links a:hover { color: var(--rose); }
-    .footer-bottom {
-      max-width: var(--max); margin: 1.25rem auto 0;
-      font-family: var(--fm); font-size: 0.62rem;
-      color: rgba(230,218,218,0.18); text-align: center;
+      background: var(--surface);
+      border-top: 1px solid var(--rule);
+      padding: 2.5rem;
     }
 
-    /* ── ANIMATIONS ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(22px); }
-      to   { opacity: 1; transform: translateY(0); }
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      flex-wrap: wrap;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--rule);
     }
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
-    .reveal.on { opacity: 1; transform: translateY(0); }
+
+    .footer-name {
+      font-family: var(--fd);
+      font-size: 1rem;
+      color: var(--forest);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .footer-sub {
+      font-family: var(--fm);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .footer-links a {
+      font-family: var(--fm);
+      font-size: 0.72rem;
+      color: var(--forest);
+      border-bottom: 1px solid transparent;
+    }
+
+    .footer-links a:hover { border-bottom-color: var(--earth); }
+
+    .footer-bottom {
+      max-width: var(--max);
+      margin: 1.2rem auto 0;
+      font-family: var(--fm);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
 
     /* ── MOBILE ── */
     @media (max-width: 768px) {
-      .nav-links { display: none; position: absolute; top: var(--nav); left: 0; right: 0; background: rgba(20,28,30,0.98); flex-direction: column; padding: 1.5rem 2rem; gap: 1.2rem; border-bottom: 1px solid rgba(230,218,218,0.08); }
+      nav { padding: 0 1.25rem; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: var(--nav);
+        left: 0;
+        right: 0;
+        background: var(--paper);
+        flex-direction: column;
+        padding: 1.25rem 1.5rem;
+        gap: 1rem;
+        border-bottom: 1px solid var(--rule);
+      }
       .nav-links.open { display: flex; }
       .hamburger { display: block; }
-      .hero { grid-template-columns: 1fr; min-height: auto; padding: 3.5rem 1.5rem 3rem; gap: 2.5rem; }
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 2.5rem 1.25rem 2.5rem;
+        gap: 2rem;
+      }
       .hero-right { order: -1; }
-      .slideshow { aspect-ratio: 16/9; }
-      .intro, .updates, .anecdote { padding: 3rem 1.5rem; }
-      footer { padding: 2rem 1.5rem 1.5rem; }
-      .footer-inner { flex-direction: column; }
-      .update-item { grid-template-columns: 1fr; gap: 0.2rem; }
+      .slideshow { aspect-ratio: 16 / 10; }
+      .band, .note-box, footer { padding: 2.75rem 1.25rem; }
+      .update-item { grid-template-columns: 1fr; gap: 0.25rem; }
     }
   </style>
 </head>
 <body>
 
   <nav id="navbar">
-    <span class="nav-name">   </span>
+    <a href="index.html" class="nav-name">Sandeep Kumar</a>
     <ul class="nav-links" id="navLinks">
       <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="project.html">Projects</a></li>
+      <li><a href="research.html">Research</a></li>
       <li><a href="publications.html">Publications</a></li>
-      <li><a href="anecdotes.html">Anecdotes</a></li>
-      <li><a href="lens.html">Creative</a></li>
+      <li><a href="field-notes.html">Field Notes</a></li>
+      <li><a href="creative.html">Creative</a></li>
       <li><a href="cv.html">CV</a></li>
     </ul>
-    <span class="hamburger" id="ham">☰</span>
+    <span class="hamburger" id="ham" aria-label="Toggle navigation">☰</span>
   </nav>
 
-  <!-- ① HERO — gradient background, name left, slideshow right -->
-  <div class="hero">
+  <header class="hero">
     <div class="hero-left">
-      <p class="hero-eyebrow">Jharkhand</p>
+      <p class="hero-eyebrow">Community · Behavioural · Biogeography</p>
       <h1 class="hero-name">Sandeep Kumar</h1>
-      <p class="hero-bio">
-        Ecologist by training. Naturalist by instinct.
-        Observer by necessity — because sometimes
-        a field note isn't <em>enough.</em>
+      <p class="hero-tagline">Ecologist by training. Naturalist by instinct.</p>
+      <p class="hero-summary">
+        I am an early-career ecologist and a BS-MS graduate in Biological Sciences from
+        IISER Kolkata. My research examines how environmental gradients shape species
+        interactions, animal behaviour, and community organisation.
       </p>
-      <a href="Cv.html" class="cv-link">View CV →</a>
+      <div class="hero-actions">
+        <a href="cv.html" class="primary-link">Curriculum Vitae</a>
+        <a href="research.html" class="text-link">Research</a>
+        <a href="publications.html" class="text-link">Publications</a>
+      </div>
     </div>
 
     <div class="hero-right">
-      <!-- Replace .sl1–.sl4 gradient with real photos:
-           <div class="slide sl1 active" style="background-image:url('photo.jpg')"> -->
+      <!-- Replace .sl1–.sl4 gradients with real photographs using style="background-image:url('...')" -->
       <div class="slideshow" id="slideshow">
         <div class="slide sl1 active">
-          <div class="slide-caption">Eastern Himalaya· Mixed flock survey, 2025</div>
+          <div class="slide-caption">Eaglenest Wildlife Sanctuary · Mixed-species flock study</div>
         </div>
         <div class="slide sl2">
-          <div class="slide-caption">Himalayan oak forest · Dawn transect</div>
+          <div class="slide-caption">Eastern Himalayas · Elevational gradient fieldwork</div>
         </div>
         <div class="slide sl3">
-          <div class="slide-caption">Field notes · Flock composition data</div>
+          <div class="slide-caption">Field observations · Species interactions &amp; behaviour</div>
         </div>
         <div class="slide sl4">
-          <div class="slide-caption">Through the lens · Rufous Sibia</div>
+          <div class="slide-caption">Natural history · Forest &amp; birding notes</div>
         </div>
       </div>
       <div class="slide-dots" id="dots"></div>
     </div>
-  </div>
+  </header>
 
-  <!-- ② INTRO -->
-  <div class="intro">
-    <div class="intro-inner reveal">
-      <h2 class="intro-greeting">Hey, thanks for dropping by! <em>Here's a bit about me.</em></h2>
-      <p class="intro-p">
-        I'm a master's student studying community ecology in Himalayan forests — specifically
-        how mixed-species bird flocks organise themselves and what that reveals about ecosystem
-        health. But I've always been more naturalist than scientist: I notice a feather on
-        a trail, an unfamiliar call from the canopy, a footprint in mud at first light.
-        That habit of slow attention is what became my research.
+  <section class="band band-alt">
+    <div class="band-inner">
+      <p class="sec-label">Research &amp; Background</p>
+      <h2 class="sec-title">Questions and approach</h2>
+      <p class="body-p">
+        My interests sit at the intersection of community ecology, behavioural ecology,
+        and biogeography—particularly how environmental gradients shape species
+        interactions, animal behaviour, and how ecological communities assemble.
       </p>
-      <p class="intro-p">
-        Outside the work, I bird obsessively, photograph everything that holds still long enough,
-        and write field notes that don't always fit a methods section.
-        The <em>Anecdotes</em> page is where those live. Have a look around!
+      <p class="body-p">
+        My master's research investigated mixed-species bird flocks across an elevational
+        gradient in Eaglenest Wildlife Sanctuary in the Eastern Himalayas. Alongside
+        quantitative ecology, I spend time birdwatching, photographing wildlife and
+        landscapes, and writing field notes from time spent outdoors.
       </p>
-      <div class="intro-nav">
-        <a href="fieldwork.html" class="nav-chip">Research →</a>
-        <a href="anecdotes.html" class="nav-chip">Anecdotes →</a>
-        <a href="lens.html" class="nav-chip">Creative →</a>
-        <a href="Cv.html" class="nav-chip">CV →</a>
+      <div class="quick-links">
+        <a href="research.html" class="text-link">Explore Research</a>
+        <a href="field-notes.html" class="text-link">Read Field Notes</a>
+        <a href="creative.html" class="text-link">Creative Work</a>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- ③ UPDATES -->
-  <div class="updates">
-    <div class="updates-inner reveal">
-      <p class="sec-label">News</p>
-      <p class="sec-title">What's been happening</p>
+  <section class="band">
+    <div class="band-inner-wide">
+      <p class="sec-label">Recent</p>
+      <h2 class="sec-title">Updates</h2>
       <ul class="update-list">
         <li class="update-item">
-          <span class="u-date">May 2025</span>
-          <span>Began field season for Himalayan mixed-species flock study. First week in Uttarakhand — recording flock compositions of 10+ species at dawn.</span>
+          <span class="u-date"><!-- TODO: Date --></span>
+          <span><!-- TODO: Add verified milestone (e.g., BS-MS completion or published free-ranging dog paper) --></span>
         </li>
         <li class="update-item">
-          <span class="u-date">Jan 2025</span>
-          <span>Completed geospatial analysis module. Applying remote sensing to map habitat corridors in the study area.</span>
-        </li>
-        <li class="update-item">
-          <span class="u-date">Nov 2023</span>
-          <span>Wrapped up six months of <strong>animal behaviour</strong> fieldwork. Data analysis and write-up ongoing.</span>
-        </li>
-        <li class="update-item">
-          <span class="u-date">Jun 2023</span>
-          <span>Began <strong>Natural Resource Management</strong> project in collaboration with local forest department.</span>
+          <span class="u-date"><!-- TODO: Date --></span>
+          <span><!-- TODO: Add verified research milestone (e.g., Eaglenest mixed-species flock thesis / TIFR Hyderabad / Young Adventure Program) --></span>
         </li>
       </ul>
     </div>
-  </div>
+  </section>
 
-  <!-- ④ ANECDOTE -->
-  <div class="anecdote">
-    <div class="anecdote-inner reveal">
-      <p class="sec-label">Latest from the Field</p>
+  <section class="note-box">
+    <div class="note-inner">
+      <p class="sec-label">Field Notes</p>
       <blockquote>
         "The flock moved like a single organism — forty birds, twelve species,
         one collective intelligence weaving through the canopy..."
       </blockquote>
-      <p class="anecdote-meta">— from <em>The Democracy of the Canopy</em>, March 2025</p>
-      <a href="anecdotes.html" class="gold-link">Read the field notes →</a>
+      <p class="note-meta">From <em>The Democracy of the Canopy</em></p>
+      <a href="field-notes.html" class="light-link">Go to Field Notes</a>
     </div>
-  </div>
+  </section>
 
-  <!-- FOOTER -->
-  <footer>
+  <footer id="contact">
     <div class="footer-inner">
       <div>
         <span class="footer-name">Sandeep Kumar</span>
-        <span class="footer-sub">Ecologist · Naturalist · Photographer</span>
+        <span class="footer-sub">BS-MS, Biological Sciences · IISER Kolkata</span>
       </div>
       <div class="footer-links">
-        <a href="mailto:sk21ms053@iiserkol.ac.in">✉ Email</a>
-        <a href="https://ebird.org/profile/MTk1NzE3OQ/world" target="_blank">🐦 eBird</a>
-        <a href="https://www.instagram.com/ig_sandeep.3/" target="_blank">📷 Instagram</a>
-        <a href="https://x.com/IgnoramusNWords" target="_blank">𝕏 Twitter</a>
-        <a href="https://www.linkedin.com/in/sandeep-kumar-414078190/" target="_blank">in LinkedIn</a>
+        <!-- TODO: Replace expiring IISER email with a permanent email address -->
+        <a href="mailto:YOUR_PERMANENT_EMAIL@example.com">Email</a>
+        <a href="https://ebird.org/profile/MTk1NzE3OQ/world" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.instagram.com/ig_sandeep.3/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://x.com/IgnoramusNWords" target="_blank" rel="noopener">X</a>
+        <a href="https://www.linkedin.com/in/sandeep-kumar-414078190/" target="_blank" rel="noopener">LinkedIn</a>
+        <!-- TODO: Add ORCID, Google Scholar, and GitHub links here if active -->
       </div>
     </div>
-    <p class="footer-bottom">Built with curiosity · Hosted free on GitHub Pages</p>
+    <p class="footer-bottom">Sandeep Kumar · Hosted on GitHub Pages</p>
   </footer>
 
   <script>
@@ -451,16 +567,19 @@
       ham.textContent = nl.classList.contains('open') ? '✕' : '☰';
     });
 
-    // Slideshow
     const slides = document.querySelectorAll('.slide');
     const dotsEl = document.getElementById('dots');
     let cur = 0;
+
     slides.forEach((_, i) => {
       const d = document.createElement('button');
+      d.type = 'button';
       d.className = 'gdot' + (i === 0 ? ' on' : '');
+      d.setAttribute('aria-label', `Slide ${i + 1}`);
       d.onclick = () => go(i);
       dotsEl.appendChild(d);
     });
+
     function go(n) {
       slides[cur].classList.remove('active');
       dotsEl.children[cur].classList.remove('on');
@@ -468,18 +587,8 @@
       slides[cur].classList.add('active');
       dotsEl.children[cur].classList.add('on');
     }
-    setInterval(() => go(cur + 1), 3500);
 
-    // Scroll reveal
-    const ro = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
-
-    window.addEventListener('scroll', () => {
-      document.getElementById('navbar').style.boxShadow =
-        scrollY > 40 ? '0 2px 20px rgba(0,0,0,0.3)' : 'none';
-    });
+    setInterval(() => go(cur + 1), 4000);
   </script>
 </body>
 </html>
