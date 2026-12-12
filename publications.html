@@ -5,14 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Publications | Sandeep Kumar</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Betania+Patmos&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --fd: 'Playfair Display', Georgia, serif;
-      --fb: 'Source Serif 4', Georgia, serif;
-      --fm: 'DM Mono', monospace;
-
-      /* ── Palette: Paper, Forest, Moss, Earth, Ink ── */
       --paper:   #F5F2E9;
       --forest:  #263E33;
       --moss:    #829078;
@@ -22,40 +17,42 @@
       --muted:   #5B6258;
       --rule:    rgba(38, 62, 51, 0.14);
 
+      --fn: 'Betania Patmos', cursive;
+      --fd: 'Playfair Display', Georgia, serif;
+      --fb: 'Source Serif 4', Georgia, serif;
+      --fm: 'DM Mono', monospace;
+
+      --max: 960px;
       --nav: 62px;
-      --max: 900px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+
     body {
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--fb);
-      font-weight: 300;
-      font-size: 1.02rem;
-      line-height: 1.8;
-      overflow-x: hidden;
+      background: var(--paper); color: var(--ink);
+      font-family: var(--fb); font-weight: 300;
+      font-size: 1.02rem; line-height: 1.8; overflow-x: hidden;
     }
+
     a { color: inherit; text-decoration: none; }
 
     /* ── NAV ── */
     nav {
       position: sticky; top: 0; z-index: 100;
       height: var(--nav);
-      background: rgba(245, 242, 233, 0.94);
-      backdrop-filter: blur(10px);
+      background: rgba(245, 242, 233, 0.95);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--rule);
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 2.5rem;
     }
+
     .nav-name {
-      font-family: var(--fd);
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--forest);
-      letter-spacing: 0.01em;
+      font-family: var(--fn); font-size: 1.35rem;
+      font-weight: 400; color: var(--forest); line-height: 1;
     }
+
     .nav-links { list-style: none; display: flex; gap: 1.75rem; }
     .nav-links a {
       font-family: var(--fm); font-size: 0.72rem;
@@ -64,210 +61,129 @@
       border-bottom: 1px solid transparent; padding-bottom: 3px;
       transition: color 0.2s, border-color 0.2s;
     }
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--forest);
-      border-bottom-color: var(--earth);
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--forest); border-bottom-color: var(--earth);
     }
-    .hamburger { display: none; cursor: pointer; font-size: 1.25rem; color: var(--forest); }
 
-    /* ── PAGE HEADER ── */
+    .hamburger {
+      display: none; cursor: pointer; font-size: 1.25rem;
+      color: var(--forest); background: none; border: none;
+    }
+
+    /* ── HEADER ── */
     .page-header {
-      padding: 4.5rem 2.5rem 3rem;
-      background: linear-gradient(155deg, var(--forest) 0%, #345244 55%, var(--earth) 100%);
-      position: relative;
-    }
-    .page-header::after {
-      content: '';
-      position: absolute; bottom: 0; left: 0; right: 0;
-      height: 100px;
-      background: linear-gradient(to bottom, transparent, var(--paper));
-      pointer-events: none;
-    }
-    .page-header-inner { max-width: var(--max); margin: 0 auto; position: relative; z-index: 2; }
-
-    .page-eyebrow {
-      font-family: var(--fm); font-size: 0.7rem;
-      letter-spacing: 0.18em; text-transform: uppercase;
-      color: rgba(245, 242, 233, 0.78); margin-bottom: 0.75rem;
-    }
-    .page-title {
-      font-family: var(--fd);
-      font-size: clamp(2.1rem, 4vw, 3.1rem);
-      color: var(--paper); font-weight: 400;
-      line-height: 1.15; margin-bottom: 0.9rem;
-    }
-    .page-title em { font-style: italic; color: rgba(245, 242, 233, 0.85); }
-    .page-desc {
-      font-family: var(--fb); font-size: 0.98rem;
-      color: rgba(245, 242, 233, 0.85);
-      max-width: 540px; line-height: 1.8; font-style: italic;
-    }
-
-    /* ── MAIN CONTENT ── */
-    .page {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 3.5rem 2.5rem 5.5rem;
-    }
-
-    .section-heading {
-      font-family: var(--fd);
-      font-size: 1.45rem; font-weight: 400;
-      color: var(--forest); font-style: italic;
-      margin-bottom: 1.5rem; padding-bottom: 0.6rem;
+      max-width: var(--max); margin: 0 auto;
+      padding: 4rem 2.5rem 2.5rem;
       border-bottom: 1px solid var(--rule);
     }
 
-    .section-gap { margin-top: 3rem; }
-
-    /* ── YEAR + PAPERS LAYOUT ── */
-    .year-block {
-      display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 0 2rem;
-      margin-bottom: 0.5rem;
+    .page-eyebrow {
+      font-family: var(--fm); font-size: 0.68rem;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--earth); margin-bottom: 0.6rem;
     }
-    .year-num {
+
+    .page-title {
       font-family: var(--fd);
-      font-size: 1.45rem; font-weight: 400;
-      color: var(--earth); padding-top: 0.15rem;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400; color: var(--forest);
+      line-height: 1.15; margin-bottom: 0.85rem;
     }
-    .year-label-muted {
-      font-family: var(--fm);
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      padding-top: 0.35rem;
-      line-height: 1.5;
-    }
-    .papers { display: flex; flex-direction: column; }
 
-    /* ── SINGLE PAPER ── */
+    .page-desc { max-width: 560px; color: var(--muted); }
+
+    /* ── CONTENT ── */
+    .page {
+      max-width: var(--max); margin: 0 auto;
+      padding: 3rem 2.5rem 4.5rem;
+    }
+
+    .section-heading {
+      font-family: var(--fd); font-size: 1.5rem;
+      font-weight: 400; color: var(--forest);
+      margin: 2.5rem 0 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .section-heading:first-child { margin-top: 0; }
+
     .paper {
       padding: 1.25rem 0;
       border-bottom: 1px solid var(--rule);
     }
-    .papers .paper:last-child { border-bottom: none; }
+    .paper:last-child { border-bottom: none; }
 
     .paper-title {
-      font-family: var(--fb);
-      font-size: 1.03rem;
-      font-weight: 400;
-      color: var(--forest);
-      line-height: 1.5; margin-bottom: 0.35rem;
+      font-family: var(--fb); font-size: 1.03rem;
+      font-weight: 400; color: var(--forest); margin-bottom: 0.3rem;
     }
+
     .paper-authors {
       font-family: var(--fm); font-size: 0.72rem;
-      color: var(--muted); margin-bottom: 0.3rem;
-      line-height: 1.65;
+      color: var(--muted); line-height: 1.65; margin-bottom: 0.3rem;
     }
+
     .paper-authors .me {
       color: var(--ink);
-      font-weight: 400;
       text-decoration: underline;
       text-decoration-color: var(--earth);
       text-underline-offset: 3px;
     }
-    .paper-journal {
+
+    .paper-venue {
       font-family: var(--fm); font-size: 0.72rem;
-      color: var(--muted); font-style: italic;
-      margin-bottom: 0.75rem;
+      color: var(--muted); font-style: italic; margin-bottom: 0.7rem;
     }
 
-    /* ── BUTTONS ── */
-    .paper-btns { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    .paper-btns { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
     .btn {
       font-family: var(--fm); font-size: 0.66rem;
       letter-spacing: 0.08em; text-transform: uppercase;
-      padding: 0.28rem 0.7rem;
+      padding: 0.3rem 0.7rem;
       border: 1px solid var(--rule);
       color: var(--forest); background: var(--surface);
-      cursor: pointer; transition: all .2s;
-      display: inline-block;
+      cursor: pointer;
     }
     .btn:hover { border-color: var(--earth); color: var(--earth); }
 
     .btn-primary {
-      background: var(--forest);
-      border-color: var(--forest);
-      color: var(--paper);
+      background: var(--forest); border-color: var(--forest); color: var(--paper);
     }
-    .btn-primary:hover {
-      background: transparent;
-      color: var(--forest);
-      border-color: var(--forest);
-    }
+    .btn-primary:hover { background: transparent; color: var(--forest); }
 
-    /* status badges */
-    .status-badge {
-      font-family: var(--fm); font-size: 0.6rem;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 0.15rem 0.5rem; border: 1px solid;
-      margin-left: 0.35rem;
-      vertical-align: middle;
-    }
-    .s-prep { color: var(--earth); border-color: var(--earth); }
-
-    /* abstract / summary box */
     .abstract-box {
-      display: none;
-      margin-top: 0.85rem;
-      font-size: 0.92rem; color: var(--ink);
-      line-height: 1.8;
+      display: none; margin-top: 0.8rem;
       padding: 0.85rem 1rem;
       background: var(--surface);
       border-left: 2px solid var(--earth);
+      font-size: 0.94rem; color: var(--ink);
     }
     .abstract-box.open { display: block; }
 
     /* ── FOOTER ── */
     footer {
-      background: var(--surface);
-      padding: 2.5rem;
-      border-top: 1px solid var(--rule);
+      background: var(--surface); border-top: 1px solid var(--rule);
+      padding: 2.25rem 2.5rem;
     }
     .footer-inner {
-      max-width: 1080px; margin: 0 auto;
+      max-width: var(--max); margin: 0 auto;
       display: flex; justify-content: space-between;
-      align-items: flex-start; gap: 2rem; flex-wrap: wrap;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--rule);
+      align-items: center; gap: 1.5rem; flex-wrap: wrap;
     }
-    .footer-name {
-      font-family: var(--fd); font-size: 0.95rem;
-      color: var(--forest); display: block; margin-bottom: 0.2rem;
-    }
-    .footer-sub { font-family: var(--fm); font-size: 0.68rem; color: var(--muted); }
-    .footer-links { display: flex; gap: 1.3rem; flex-wrap: wrap; align-items: center; }
-    .footer-links a {
-      font-family: var(--fm); font-size: 0.72rem;
-      color: var(--forest); border-bottom: 1px solid transparent;
-    }
-    .footer-links a:hover { border-bottom-color: var(--earth); }
-    .footer-bottom {
-      max-width: 1080px; margin: 1.2rem auto 0;
-      font-family: var(--fm); font-size: 0.68rem;
-      color: var(--muted);
-    }
+    .footer-name { font-family: var(--fd); font-size: 0.98rem; color: var(--forest); }
+    .footer-meta { font-family: var(--fm); font-size: 0.68rem; color: var(--muted); }
 
-    /* ── MOBILE ── */
-    @media (max-width: 640px) {
+    @media (max-width: 768px) {
       nav { padding: 0 1.25rem; }
       .nav-links {
         display: none; position: absolute; top: var(--nav); left: 0; right: 0;
         background: var(--paper); flex-direction: column;
-        padding: 1.25rem 1.5rem; gap: 1rem;
-        border-bottom: 1px solid var(--rule);
+        padding: 1.25rem 1.5rem; gap: 1rem; border-bottom: 1px solid var(--rule);
       }
       .nav-links.open { display: flex; }
       .hamburger { display: block; }
-      .page-header { padding: 3rem 1.25rem 2.25rem; }
-      .page { padding: 2.5rem 1.25rem 4rem; }
-      .year-block { grid-template-columns: 1fr; gap: 0.35rem 0; }
-      footer { padding: 2.25rem 1.25rem; }
-      .footer-inner { flex-direction: column; }
+      .page-header, .page, footer { padding-left: 1.25rem; padding-right: 1.25rem; }
     }
   </style>
 </head>
@@ -283,124 +199,71 @@
       <li><a href="creative.html">Creative</a></li>
       <li><a href="cv.html">CV</a></li>
     </ul>
-    <span class="hamburger" id="ham" aria-label="Toggle navigation">☰</span>
+    <button type="button" class="hamburger" id="ham" aria-label="Toggle navigation">☰</button>
   </nav>
 
-  <!-- PAGE HEADER -->
-  <div class="page-header">
-    <div class="page-header-inner">
-      <p class="page-eyebrow">Research · Writing</p>
-      <h1 class="page-title">Publ<em>ications</em></h1>
-      <p class="page-desc">Peer-reviewed articles, theses, and manuscripts in preparation.</p>
-    </div>
-  </div>
+  <header class="page-header">
+    <p class="page-eyebrow">Research · Writing</p>
+    <h1 class="page-title">Publications</h1>
+    <p class="page-desc">Peer-reviewed work, thesis, and manuscripts in preparation.</p>
+  </header>
 
   <main class="page">
-
-    <!-- ── PEER-REVIEWED ARTICLES ── -->
     <h2 class="section-heading">Peer-Reviewed Publications</h2>
-
-    <div class="year-block">
-      <span class="year-num">2024</span>
-      <div class="papers">
-
-        <div class="paper">
-          <p class="paper-title">
-            Ready, set, yellow! Color Preference of Indian Free-ranging Dogs
-          </p>
-          <p class="paper-authors">
-            Roy, A., Lahiri, A., Nandi, S., Manchalwar, Siddharth., JVR, A., Bulhan, I., Sengupta, S., <span class="me">Kumar, S.</span>, Chakravarty, T., &amp; Bhadra, A.
-          </p>
-          <p class="paper-journal">Animal Cognition · Springer Nature (2024)</p>
-          <div class="paper-btns">
-            <a href="https://doi.org/10.1007/s10071-024-01928-9" target="_blank" rel="noopener" class="btn btn-primary">DOI: 10.1007/s10071-024-01928-9</a>
-            <button type="button" class="btn" onclick="toggleAbs(this)">Summary</button>
-          </div>
-          <div class="abstract-box">
-            Investigates colour preference in Indian free-ranging dogs across geographical variations.
-          </div>
-        </div>
-
+    <div class="paper">
+      <p class="paper-title">Ready, set, yellow! Color Preference of Indian Free-ranging Dogs</p>
+      <p class="paper-authors">
+        Roy, A., Lahiri, A., Nandi, S., Manchalwar, Siddharth., JVR, A., Bulhan, I., Sengupta, S., <span class="me">Kumar, S.</span>, Chakravarty, T., &amp; Bhadra, A.
+      </p>
+      <p class="paper-venue">Springer Nature (2024)</p>
+      <div class="paper-btns">
+        <a href="https://doi.org/10.1007/s10071-024-01928-9" target="_blank" rel="noopener" class="btn btn-primary">DOI: 10.1007/s10071-024-01928-9</a>
+        <button type="button" class="btn" onclick="toggleAbs(this)">Summary</button>
+      </div>
+      <div class="abstract-box">
+        Investigates colour preference in Indian free-ranging dogs across geographical variations.
       </div>
     </div>
 
-    <!-- ── THESIS ── -->
-    <h2 class="section-heading section-gap">Theses</h2>
-
-    <div class="year-block">
-      <span class="year-label-muted">BS-MS<br>Thesis</span>
-      <div class="papers">
-
-        <div class="paper">
-          <p class="paper-title">
-            <!-- TODO: Add exact BS-MS thesis title -->
-            Mixed-species bird flocks across an elevational gradient in Eaglenest Wildlife Sanctuary
-          </p>
-          <p class="paper-authors">
-            <span class="me">Kumar, S.</span>
-          </p>
-          <p class="paper-journal">Master's Thesis · Department of Biological Sciences, IISER Kolkata</p>
-        </div>
-
-      </div>
+    <h2 class="section-heading">Theses</h2>
+    <div class="paper">
+      <!-- TODO: Confirm exact thesis title and year -->
+      <p class="paper-title">Mixed-species bird flocks across an elevational gradient in Eaglenest Wildlife Sanctuary</p>
+      <p class="paper-authors"><span class="me">Kumar, S.</span></p>
+      <p class="paper-venue">BS-MS Thesis · IISER Kolkata</p>
     </div>
 
-    <!-- ── MANUSCRIPTS IN PREPARATION ── -->
-    <h2 class="section-heading section-gap">Manuscripts in Preparation</h2>
-
-    <div class="year-block">
-      <span class="year-label-muted">In Prep</span>
-      <div class="papers">
-
-        <div class="paper">
-          <p class="paper-title">
-            Evolution in action: Anthropogenic impacts on species traits
-            <span class="status-badge s-prep">In Prep</span>
-          </p>
-          <p class="paper-authors">
-            Shankar, A., Kaur, S., <span class="me">Kumar, S.</span>, Sasikumar, S., &amp; Todankar, A.
-          </p>
-        </div>
-
-        <!-- NOTE: Remember to confirm authorship order, title, and public details with Akshay before uncommenting this entry.
-        <div class="paper">
-          <p class="paper-title">
-            Testing functional trait conservancy in mixed-species flocks along a tropical elevation gradient
-            <span class="status-badge s-prep">In Prep</span>
-          </p>
-          <p class="paper-authors">
-            Bharadwaj, A., <span class="me">Kumar, S.</span>, Thapa, A., Biswakarma, A., Tamang, B., Munda, B., Biswakarma, B., Tamang, D., Pradhan, D., Rai, M. K., Shankar, A., &amp; Srinivasan, U.
-          </p>
-          <div class="paper-btns">
-            <button type="button" class="btn" onclick="toggleAbs(this)">Summary</button>
-          </div>
-          <div class="abstract-box">
-            Tests functional trait conservancy in mixed-species bird flocks across an elevational gradient in the Eastern Himalayas, examining whether morphologically similar species preferentially co-occur despite species turnover along elevation.
-          </div>
-        </div>
-        -->
-
-      </div>
+    <h2 class="section-heading">Manuscripts in Preparation</h2>
+    <div class="paper">
+      <p class="paper-title">Evolution in action: Anthropogenic impacts on species traits</p>
+      <p class="paper-authors">
+        Shankar, A., Kaur, S., <span class="me">Kumar, S.</span>, Sasikumar, S., &amp; Todankar, A.
+      </p>
+      <p class="paper-venue">In prep (2025)</p>
     </div>
 
+    <!-- Confirm authorship order, title, and public details with Akshay before uncommenting.
+    <div class="paper">
+      <p class="paper-title">Testing functional trait conservancy in mixed-species flocks along a tropical elevation gradient</p>
+      <p class="paper-authors">
+        Bharadwaj, A., <span class="me">Kumar, S.</span>, Thapa, A., Biswakarma, A., Tamang, B., Munda, B., Biswakarma, B., Tamang, D., Pradhan, D., Rai, M. K., Shankar, A., &amp; Srinivasan, U.
+      </p>
+      <p class="paper-venue">In prep (2025)</p>
+      <div class="paper-btns">
+        <button type="button" class="btn" onclick="toggleAbs(this)">Summary</button>
+      </div>
+      <div class="abstract-box">
+        Tests functional trait conservancy in mixed-species bird flocks across an elevational gradient in the Eastern Himalayas, examining whether morphologically similar species preferentially co-occur despite species turnover along elevation.
+      </div>
+    </div>
+    -->
   </main>
 
   <footer>
     <div class="footer-inner">
-      <div>
-        <span class="footer-name">Sandeep Kumar</span>
-        <span class="footer-sub">BS-MS, Biological Sciences · IISER Kolkata</span>
-      </div>
-      <div class="footer-links">
-        <!-- TODO: Replace with your permanent email address -->
-        <a href="mailto:YOUR_PERMANENT_EMAIL@example.com">Email</a>
-        <a href="https://ebird.org/profile/MTk1NzE3OQ/world" target="_blank" rel="noopener">eBird</a>
-        <a href="https://www.instagram.com/ig_sandeep.3/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://x.com/IgnoramusNWords" target="_blank" rel="noopener">X</a>
-        <a href="https://www.linkedin.com/in/sandeep-kumar-414078190/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
+      <span class="footer-name">Sandeep Kumar</span>
+      <span class="footer-meta">BS-MS, Biological Sciences · IISER Kolkata · Hosted on GitHub Pages</span>
     </div>
-    <p class="footer-bottom">Sandeep Kumar · Hosted on GitHub Pages</p>
   </footer>
 
   <script>
