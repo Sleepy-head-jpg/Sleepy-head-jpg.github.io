@@ -258,11 +258,6 @@
       margin: 0 auto;
     }
 
-    .band-inner-wide {
-      max-width: var(--max);
-      margin: 0 auto;
-    }
-
     .sec-label {
       font-family: var(--fm);
       font-size: 0.68rem;
@@ -292,28 +287,7 @@
       margin-top: 1.4rem;
     }
 
-    /* ── UPDATES ── */
-    .update-list { list-style: none; }
-
-    .update-item {
-      display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 1.5rem;
-      padding: 0.95rem 0;
-      border-bottom: 1px solid var(--rule);
-      font-size: 0.96rem;
-    }
-
-    .update-item:last-child { border-bottom: none; }
-
-    .u-date {
-      font-family: var(--fm);
-      font-size: 0.7rem;
-      color: var(--muted);
-      padding-top: 0.15rem;
-    }
-
-    /* ── FIELD NOTE EXCERPT ── */
+    /* ── FIELD NOTE EXCERPT (used when uncommented) ── */
     .note-box {
       background: var(--forest);
       color: var(--paper);
@@ -469,7 +443,7 @@
       }
       .hero-right { order: -1; }
       .band, .note-box, footer { padding: 2.75rem 1.25rem; }
-      .update-item { grid-template-columns: 1fr; gap: 0.25rem; }
+      .contact-band { padding: 2rem 1.25rem; }
     }
   </style>
 </head>
@@ -549,6 +523,22 @@
     </div>
   </section>
 
+  <!-- =====================================================================
+       FIELD NOTES EXCERPT (HIDDEN UNTIL YOU HAVE A REAL NOTE TO FEATURE)
+       Remove the comment tags around <section class="note-box"> when ready.
+       =====================================================================
+  <section class="note-box">
+    <div class="note-inner">
+      <p class="sec-label">Field Notes</p>
+      <blockquote>
+        "Your real field note quote goes here..."
+      </blockquote>
+      <p class="note-meta">From <em>Your Field Note Title</em></p>
+      <a href="field-notes.html" class="light-link">Go to Field Notes</a>
+    </div>
+  </section>
+  ===================================================================== -->
+
   <section class="band contact-band" id="contact">
     <div class="contact-row">
       <div>
@@ -565,36 +555,6 @@
         <a href="https://www.linkedin.com/in/sandeep-kumar-414078190/" target="_blank" rel="noopener" class="social-link">in LinkedIn</a>
         <a href="https://www.instagram.com/ig_sandeep.3/" target="_blank" rel="noopener" class="social-link">📷 Instagram</a>
         <a href="https://x.com/IgnoramusNWords" target="_blank" rel="noopener" class="social-link">𝕏 Twitter</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="note-box">
-    <div class="note-inner">
-      <p class="sec-label">Field Notes</p>
-      <blockquote>
-        "The flock moved like a single organism — forty birds, twelve species,
-        one collective intelligence weaving through the canopy..."
-      </blockquote>
-      <p class="note-meta">From <em>The Democracy of the Canopy</em></p>
-      <a href="field-notes.html" class="light-link">Go to Field Notes</a>
-    </div>
-  </section>
-
-  <section class="band" id="contact">
-    <div class="band-inner">
-      <p class="sec-label">Contact</p>
-      <h2 class="sec-title">Get in touch</h2>
-      <p class="body-p">
-        <!-- TODO: Replace with your permanent email address -->
-        Email: <a href="mailto:YOUR_PERMANENT_EMAIL@example.com" class="contact-link">YOUR_PERMANENT_EMAIL@example.com</a>
-      </p>
-      <div class="contact-grid">
-        <!-- TODO: Add ORCID, Google Scholar, and GitHub links where active -->
-        <a href="https://ebird.org/profile/MTk1NzE3OQ/world" target="_blank" rel="noopener" class="contact-link">eBird</a>
-        <a href="https://www.linkedin.com/in/sandeep-kumar-414078190/" target="_blank" rel="noopener" class="contact-link">LinkedIn</a>
-        <a href="https://www.instagram.com/ig_sandeep.3/" target="_blank" rel="noopener" class="contact-link">Instagram</a>
-        <a href="https://x.com/IgnoramusNWords" target="_blank" rel="noopener" class="contact-link">X</a>
       </div>
     </div>
   </section>
