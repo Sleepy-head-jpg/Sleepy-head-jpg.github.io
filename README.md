@@ -1,4 +1,4 @@
-# Sandeep Kumar — Personal & Research Website
+# Personal & Research Website
 
 Personal academic and creative portfolio hosted on GitHub Pages.
 
