@@ -1,22 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Research | Sandeep Kumar</title>
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@300&display=swap"
-    rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Betania+Patmos&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --fd: 'Playfair Display', Georgia, serif;
-      --fb: 'Source Serif 4', Georgia, serif;
-      --fm: 'DM Mono', monospace;
-
-      /* ── Palette: Paper, Forest, Moss, Earth, Ink ── */
       --paper:   #F5F2E9;
       --forest:  #263E33;
       --moss:    #829078;
@@ -26,8 +17,13 @@
       --muted:   #5B6258;
       --rule:    rgba(38, 62, 51, 0.14);
 
-      --nav: 60px;
-      --max: 1100px;
+      --fn: 'Betania Patmos', cursive;
+      --fd: 'Playfair Display', Georgia, serif;
+      --fb: 'Source Serif 4', Georgia, serif;
+      --fm: 'DM Mono', monospace;
+
+      --max: 1080px;
+      --nav: 62px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -38,271 +34,192 @@
       color: var(--ink);
       font-family: var(--fb);
       font-weight: 300;
-      line-height: 1.75;
+      font-size: 1.02rem;
+      line-height: 1.8;
       overflow-x: hidden;
     }
 
     a { color: inherit; text-decoration: none; }
-    img { display: block; width: 100%; }
 
     /* ── NAV ── */
     nav {
       position: sticky; top: 0; z-index: 100;
       height: var(--nav);
-      background: rgba(245, 242, 233, 0.94);
-      backdrop-filter: blur(12px);
+      background: rgba(245, 242, 233, 0.95);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--rule);
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 2.5rem;
     }
 
     .nav-name {
-      font-family: var(--fd);
-      font-size: 1rem;
+      font-family: var(--fn);
+      font-size: 1.35rem;
+      font-weight: 400;
       color: var(--forest);
-      letter-spacing: 0.02em;
+      line-height: 1;
     }
 
-    .nav-links { list-style: none; display: flex; gap: 1.8rem; }
+    .nav-links { list-style: none; display: flex; gap: 1.75rem; }
     .nav-links a {
       font-family: var(--fm); font-size: 0.72rem;
-      letter-spacing: 0.1em; text-transform: uppercase;
+      letter-spacing: 0.08em; text-transform: uppercase;
       color: var(--muted);
-      border-bottom: 1px solid transparent; padding-bottom: 2px;
-      transition: color .2s, border-color .2s;
+      border-bottom: 1px solid transparent; padding-bottom: 3px;
+      transition: color 0.2s, border-color 0.2s;
     }
-    .nav-links a:hover { color: var(--forest); }
-    .nav-links a.active { color: var(--forest); border-bottom-color: var(--earth); }
-    .hamburger { display: none; cursor: pointer; font-size: 1.3rem; color: var(--forest); }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--forest);
+      border-bottom-color: var(--earth);
+    }
 
-    /* ── PAGE HEADER ── */
+    .hamburger {
+      display: none; cursor: pointer; font-size: 1.25rem;
+      color: var(--forest); background: none; border: none;
+    }
+
+    /* ── HEADER ── */
     .page-header {
-      padding: 5rem 2.5rem 3.5rem;
-      background: linear-gradient(155deg, var(--forest) 0%, #345244 55%, var(--earth) 100%);
-      position: relative;
-    }
-    .page-header::after {
-      content: '';
-      position: absolute; bottom: 0; left: 0; right: 0;
-      height: 110px;
-      background: linear-gradient(to bottom, transparent, var(--paper));
-      pointer-events: none;
-    }
-    .page-header-inner {
       max-width: var(--max);
       margin: 0 auto;
-      position: relative; z-index: 2;
+      padding: 4rem 2.5rem 2.5rem;
+      border-bottom: 1px solid var(--rule);
     }
 
     .page-eyebrow {
       font-family: var(--fm); font-size: 0.68rem;
-      letter-spacing: 0.22em; text-transform: uppercase;
-      color: rgba(245, 242, 233, 0.75); margin-bottom: 0.75rem;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--earth); margin-bottom: 0.6rem;
     }
 
     .page-title {
       font-family: var(--fd);
       font-size: clamp(2rem, 4vw, 3rem);
-      color: var(--paper);
-      font-weight: 400;
-      line-height: 1.1; margin-bottom: 1rem;
-    }
-    .page-title em {
-      font-style: italic;
-      color: rgba(245, 242, 233, 0.85);
+      font-weight: 400; color: var(--forest);
+      line-height: 1.15; margin-bottom: 0.85rem;
     }
 
-    .page-desc {
-      font-family: var(--fb);
-      font-size: 0.98rem;
-      color: rgba(245, 242, 233, 0.85);
-      max-width: 560px;
-      line-height: 1.8;
-      font-style: italic;
-    }
+    .page-desc { max-width: 600px; color: var(--muted); }
 
     /* ── SECTIONS ── */
     .section {
       max-width: var(--max);
       margin: 0 auto;
-      padding: 4rem 2.5rem;
+      padding: 3.5rem 2.5rem;
+      border-bottom: 1px solid var(--rule);
     }
-    .section + .section {
-      border-top: 1px solid var(--rule);
-    }
+    .section:last-of-type { border-bottom: none; }
 
-    .section-eyebrow {
+    .sec-label {
       font-family: var(--fm); font-size: 0.68rem;
-      letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--earth); margin-bottom: 0.5rem;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--earth); margin-bottom: 0.4rem;
     }
-    .section-title {
-      font-family: var(--fd);
-      font-size: clamp(1.3rem, 2.5vw, 1.9rem);
-      color: var(--forest); font-weight: 400;
-      margin-bottom: 2.5rem; line-height: 1.2;
-    }
-    .section-title em { font-style: italic; }
 
-    /* ── CURRENT / FEATURED CARDS (2-column layout) ── */
+    .sec-title {
+      font-family: var(--fd); font-size: 1.65rem;
+      font-weight: 400; color: var(--forest);
+      margin-bottom: 2rem;
+    }
+
     .grid-current {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
       gap: 1.5rem;
     }
 
     .card-current {
-      display: flex; flex-direction: column;
       background: var(--surface);
       border: 1px solid var(--rule);
-      overflow: hidden;
-      transition: transform .25s ease, box-shadow .25s ease;
-    }
-    .card-current:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 32px rgba(38, 40, 36, 0.08);
+      display: flex; flex-direction: column;
     }
 
-    /* Landscape image slots (16:9 horizontal framing) — swap background-image with landscape photos */
+    /* LANDSCAPE IMAGE SLOT (16:9 horizontal framing): replace gradient with landscape photo using style="background-image:url('...')" */
     .card-img {
-      width: 100%; aspect-ratio: 16/9;
+      width: 100%; aspect-ratio: 16 / 9;
       background-size: cover; background-position: center;
+      border-bottom: 1px solid var(--rule);
     }
-    .img-1 { background: linear-gradient(135deg, var(--forest), var(--moss)); }
-    .img-2 { background: linear-gradient(135deg, #355244, var(--earth)); }
-    .img-3 { background: linear-gradient(135deg, var(--ink), var(--moss)); }
-    .img-4 { background: linear-gradient(135deg, var(--earth), var(--forest)); }
+    .img-1 { background: linear-gradient(155deg, var(--forest), var(--moss)); }
+    .img-2 { background: linear-gradient(155deg, #355244, var(--earth)); }
+    .img-3 { background: linear-gradient(155deg, var(--ink), var(--moss)); }
+    .img-4 { background: linear-gradient(155deg, var(--earth), var(--forest)); }
 
     .card-body {
-      padding: 1.75rem; flex: 1;
-      display: flex; flex-direction: column; gap: 0.4rem;
+      padding: 1.5rem; flex: 1;
+      display: flex; flex-direction: column; gap: 0.55rem;
     }
 
     .card-tag {
       font-family: var(--fm); font-size: 0.68rem;
-      letter-spacing: 0.1em; text-transform: uppercase;
+      letter-spacing: 0.08em; text-transform: uppercase;
       color: var(--muted);
     }
-    .card-tag .dot { color: var(--earth); margin: 0 0.3rem; }
 
     .card-current h3 {
       font-family: var(--fd); font-size: 1.25rem;
-      color: var(--forest); font-weight: 400;
-      line-height: 1.3; margin: 0.2rem 0 0.5rem;
-    }
-    .card-current p {
-      font-size: 0.92rem; color: var(--ink);
-      line-height: 1.75; flex: 1;
+      font-weight: 400; color: var(--forest); line-height: 1.3;
     }
 
-    .card-links {
-      display: flex; gap: 1rem; margin-top: 1.25rem;
-      flex-wrap: wrap; align-items: center;
-    }
-    .card-link {
+    .card-current p { font-size: 0.95rem; color: var(--ink); flex: 1; }
+
+    .card-links { display: flex; gap: 1.25rem; flex-wrap: wrap; margin-top: 0.5rem; }
+
+    .text-link {
       font-family: var(--fm); font-size: 0.72rem;
       letter-spacing: 0.08em; text-transform: uppercase;
       color: var(--forest); border-bottom: 1px solid var(--earth);
-      padding-bottom: 2px; transition: color .2s, border-color .2s;
+      padding-bottom: 2px;
     }
-    .card-link:hover { color: var(--earth); }
+    .text-link:hover { color: var(--earth); }
 
-    .status-dot {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      font-family: var(--fm); font-size: 0.67rem;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--muted);
-    }
-    .status-dot::before {
-      content: ''; width: 6px; height: 6px; border-radius: 50%;
-      background: var(--earth); animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
-    }
-
-    /* ── PAST / EARLIER PROJECT CARDS (stacked row layout) ── */
-    .grid-past { display: flex; flex-direction: column; gap: 0; }
+    /* PAST ROWS */
+    .grid-past { display: flex; flex-direction: column; gap: 1rem; }
 
     .card-past {
-      display: grid; grid-template-columns: 280px 1fr;
-      border: 1px solid var(--rule);
-      border-top: none; overflow: hidden;
-      transition: background .25s ease;
-      background: var(--surface);
+      display: grid; grid-template-columns: 240px 1fr;
+      background: var(--surface); border: 1px solid var(--rule);
     }
-    .grid-past .card-past:first-child { border-top: 1px solid var(--rule); }
-    .card-past:hover { background: #E6E0D0; }
 
-    /* Landscape thumbnail slot (wider horizontal ratio) — replace with landscape photo */
-    .card-past .card-img { aspect-ratio: 16/10; min-height: 175px; height: 100%; }
-    .card-past .card-body { padding: 1.5rem 1.75rem; gap: 0.3rem; }
-    .card-past h3 {
-      font-family: var(--fd); font-size: 1.12rem;
-      color: var(--forest); font-weight: 400; line-height: 1.3;
-      margin: 0.2rem 0 0.4rem;
+    /* LANDSCAPE IMAGE SLOT (16:10 horizontal framing): replace gradient with landscape photo using style="background-image:url('...')" */
+    .card-past .card-img {
+      aspect-ratio: 16 / 10; height: 100%;
+      border-bottom: none; border-right: 1px solid var(--rule);
     }
-    .card-past p { font-size: 0.9rem; color: var(--ink); line-height: 1.7; }
 
     /* ── FOOTER ── */
     footer {
-      background: var(--surface);
-      padding: 2.5rem 2.5rem 1.5rem;
-      border-top: 1px solid var(--rule);
+      background: var(--surface); border-top: 1px solid var(--rule);
+      padding: 2.25rem 2.5rem;
     }
     .footer-inner {
       max-width: var(--max); margin: 0 auto;
       display: flex; justify-content: space-between;
-      align-items: flex-start; gap: 2rem; flex-wrap: wrap;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--rule);
+      align-items: center; gap: 1.5rem; flex-wrap: wrap;
     }
-    .footer-name {
-      font-family: var(--fd); font-size: 0.95rem;
-      color: var(--forest); display: block; margin-bottom: 0.2rem;
-    }
-    .footer-sub { font-family: var(--fm); font-size: 0.68rem; color: var(--muted); }
-    .footer-links { display: flex; gap: 1.25rem; flex-wrap: wrap; align-items: center; }
-    .footer-links a {
-      font-family: var(--fm); font-size: 0.7rem;
-      color: var(--muted); transition: color .2s;
-    }
-    .footer-links a:hover { color: var(--forest); }
-    .footer-bottom {
-      max-width: var(--max); margin: 1.25rem auto 0;
-      font-family: var(--fm); font-size: 0.64rem;
-      color: var(--muted); text-align: center;
-    }
+    .footer-name { font-family: var(--fd); font-size: 0.98rem; color: var(--forest); }
+    .footer-meta { font-family: var(--fm); font-size: 0.68rem; color: var(--muted); }
 
-    /* ── ANIMATIONS ── */
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
-    .reveal.on { opacity: 1; transform: translateY(0); }
-
-    /* ── MOBILE ── */
     @media (max-width: 768px) {
+      nav { padding: 0 1.25rem; }
       .nav-links {
         display: none; position: absolute; top: var(--nav); left: 0; right: 0;
-        background: var(--paper); flex-direction: column; padding: 1.5rem 2rem;
-        gap: 1.2rem; border-bottom: 1px solid var(--rule);
+        background: var(--paper); flex-direction: column;
+        padding: 1.25rem 1.5rem; gap: 1rem; border-bottom: 1px solid var(--rule);
       }
       .nav-links.open { display: flex; }
       .hamburger { display: block; }
-      .page-header { padding: 3rem 1.5rem 2.5rem; }
-      .section { padding: 3rem 1.5rem; }
+      .page-header, .section, footer { padding-left: 1.25rem; padding-right: 1.25rem; }
       .grid-current { grid-template-columns: 1fr; }
       .card-past { grid-template-columns: 1fr; }
-      .card-past .card-img { min-height: 160px; aspect-ratio: 16/9; height: auto; }
-      footer { padding: 2rem 1.5rem 1.5rem; }
-      .footer-inner { flex-direction: column; }
+      .card-past .card-img { border-right: none; border-bottom: 1px solid var(--rule); height: auto; }
     }
   </style>
 </head>
-
 <body>
 
   <nav id="navbar">
-    <span class="nav-name">Sandeep Kumar</span>
+    <a href="index.html" class="nav-name">Sandeep Kumar</a>
     <ul class="nav-links" id="navLinks">
       <li><a href="index.html">Home</a></li>
       <li><a href="research.html" class="active">Research</a></li>
@@ -311,138 +228,98 @@
       <li><a href="creative.html">Creative</a></li>
       <li><a href="cv.html">CV</a></li>
     </ul>
-    <span class="hamburger" id="ham">☰</span>
+    <button type="button" class="hamburger" id="ham" aria-label="Toggle navigation">☰</button>
   </nav>
 
-  <!-- PAGE HEADER -->
-  <div class="page-header">
-    <div class="page-header-inner">
-      <p class="page-eyebrow">Research · Projects</p>
-      <h1 class="page-title">Field <em>Work</em></h1>
-      <p class="page-desc">Questions I've stopped for.</p>
-    </div>
-  </div>
+  <header class="page-header">
+    <p class="page-eyebrow">Research Experience</p>
+    <h1 class="page-title">Research</h1>
+    <p class="page-desc">
+      Ecological questions investigated across field surveys, behavioural experiments,
+      and spatial modelling—in reverse chronological order.
+    </p>
+  </header>
 
-  <!-- FEATURED / RECENT RESEARCH (2-column grid) -->
-  <div class="section">
-    <p class="section-eyebrow">Recent &amp; Thesis</p>
-    <h2 class="section-title">Featured <em>Projects</em></h2>
-
+  <section class="section">
+    <p class="sec-label">Recent &amp; Thesis</p>
+    <h2 class="sec-title">Featured research</h2>
     <div class="grid-current">
-
-      <div class="card-current reveal">
-        <!-- LANDSCAPE IMAGE SLOT (16:9 ratio): Replace gradient with a horizontal/landscape photo, e.g.:
-             <div class="card-img img-1" style="background-image: url('images/eaglenest-landscape.jpg');"></div> -->
+      <article class="card-current">
+        <!-- LANDSCAPE IMAGE SLOT (16:9): style="background-image: url('images/eaglenest-landscape.jpg');" -->
         <div class="card-img img-1"></div>
         <div class="card-body">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start">
-            <span class="card-tag">Community &amp; Functional Ecology <span class="dot">·</span> Eaglenest</span>
-            <span class="status-dot">Thesis</span>
-          </div>
-          <h3>Mixed-Species Bird Flocks Across an Elevational Gradient</h3>
+          <span class="card-tag">Master's Thesis · Eaglenest Wildlife Sanctuary</span>
+          <h3>Mixed-species bird flocks across an elevational gradient</h3>
           <p>
-            <!-- TODO: Add your master's thesis summary (species associations, functional traits, ecological networks, and elevation in Eaglenest Wildlife Sanctuary). -->
-            Master's research investigating mixed-species bird flocks across an elevational
-            gradient in Eaglenest Wildlife Sanctuary, Eastern Himalayas.
+            <!-- TODO: Add your master's thesis summary (species associations, functional traits, ecological networks, elevation). -->
+            Investigating mixed-species bird flocks across an elevational gradient in the Eastern Himalayas.
           </p>
           <div class="card-links">
-            <!-- TODO: Create and upload project-eaglenest.html when ready -->
-            <a href="project-eaglenest.html" class="card-link">Read more →</a>
-            <a href="publications.html" class="card-link">Publications →</a>
+            <a href="project-eaglenest.html" class="text-link">Project page</a>
+            <a href="publications.html" class="text-link">Publications</a>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="card-current reveal">
-        <!-- LANDSCAPE IMAGE SLOT (16:9 ratio): Replace gradient with a horizontal/landscape photo, e.g.:
-             <div class="card-img img-2" style="background-image: url('images/tifr-landscape.jpg');"></div> -->
+      <article class="card-current">
+        <!-- LANDSCAPE IMAGE SLOT (16:9): style="background-image: url('images/tifr-landscape.jpg');" -->
         <div class="card-img img-2"></div>
         <div class="card-body">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start">
-            <span class="card-tag">Geospatial &amp; Landscape <span class="dot">·</span> Summer 2024</span>
-            <span class="status-dot">TIFR Hyderabad</span>
-          </div>
-          <h3>Environmental Variability and Land-Use Change</h3>
+          <span class="card-tag">TIFR Hyderabad · Summer 2024</span>
+          <h3>Environmental variability and land-use change</h3>
           <p>
-            <!-- TODO: Add your summary of geospatial sampling, weather patterns, remote sensing, and landscape change at TIFR Hyderabad. -->
-            Investigating environmental variability and land-use change using geospatial
-            sampling, weather patterns, and remote sensing.
+            <!-- TODO: Add your summary of geospatial sampling, weather patterns, remote sensing, and landscape change. -->
+            Examining environmental variability and land-use change through geospatial sampling, weather patterns, and remote sensing.
           </p>
           <div class="card-links">
-            <!-- TODO: Create and upload project-tifr.html when ready -->
-            <a href="project-tifr.html" class="card-link">Read more →</a>
+            <a href="project-geospatial.html" class="text-link">Project page</a>
           </div>
         </div>
-      </div>
-
+      </article>
     </div>
-  </div>
+  </section>
 
-  <!-- EARLIER RESEARCH (stacked row cards) -->
-  <div class="section">
-    <p class="section-eyebrow">Earlier Work</p>
-    <h2 class="section-title">Past <em>Projects</em></h2>
-
+  <section class="section">
+    <p class="sec-label">Earlier Work</p>
+    <h2 class="sec-title">Past projects</h2>
     <div class="grid-past">
-
-      <div class="card-past reveal">
-        <!-- LANDSCAPE IMAGE SLOT (horizontal/16:10 ratio): Replace gradient with a landscape photo, e.g.:
-             <div class="card-img img-3" style="background-image: url('images/purple-frog-landscape.jpg');"></div> -->
+      <article class="card-past">
+        <!-- LANDSCAPE IMAGE SLOT (16:10): style="background-image: url('images/purple-frog-landscape.jpg');" -->
         <div class="card-img img-3"></div>
         <div class="card-body">
-          <span class="card-tag">Biogeography <span class="dot">·</span> Young Adventure Program · 2023</span>
-          <h3>Species Distribution Modelling of the Purple Frog</h3>
+          <span class="card-tag">Young Adventure Program · 2023</span>
+          <h3>Species distribution modelling of the purple frog</h3>
           <p>
-            <!-- TODO: Add your summary of climatic variables, GBIF, WorldClim, and MaxEnt modelling. -->
-            Exploring habitat and climatic distribution patterns of the purple frog using
-            occurrence data, climatic layers, and distribution modelling.
+            <!-- TODO: Add your summary of climatic variables, GBIF, WorldClim, and MaxEnt. -->
+            Biogeographical distribution modelling using occurrence records, climate data, and MaxEnt.
           </p>
-          <div class="card-links">
-            <!-- TODO: Create and upload project-purple-frog.html when ready -->
-            <a href="project-purple-frog.html" class="card-link">Read more →</a>
-          </div>
         </div>
-      </div>
+      </article>
 
-      <div class="card-past reveal">
-        <!-- LANDSCAPE IMAGE SLOT (horizontal/16:10 ratio): Replace gradient with a landscape photo, e.g.:
-             <div class="card-img img-4" style="background-image: url('images/dogs-landscape.jpg');"></div> -->
+      <article class="card-past">
+        <!-- LANDSCAPE IMAGE SLOT (16:10): style="background-image: url('images/dogs-landscape.jpg');" -->
         <div class="card-img img-4"></div>
         <div class="card-body">
-          <span class="card-tag">Behavioural Ecology <span class="dot">·</span> IISER Kolkata</span>
-          <h3>Colour Preferences in Free-Ranging Dogs</h3>
+          <span class="card-tag">IISER Kolkata · Behavioural Ecology</span>
+          <h3>Colour preferences in free-ranging dogs</h3>
           <p>
             <!-- TODO: Add your summary of behavioural experiments and environmental influences on colour preferences. -->
-            Behavioural study examining visual and colour preferences in free-ranging
-            dogs and how environmental context shapes choices.
+            Behavioural field study on colour preferences and environmental influences in free-ranging dogs.
           </p>
           <div class="card-links">
-            <!-- TODO: Create and upload project-dogs.html when ready -->
-            <a href="project-dogs.html" class="card-link">Read more →</a>
-            <a href="publications.html" class="card-link">Published paper →</a>
+            <a href="project-behaviour.html" class="text-link">Project page</a>
+            <a href="publications.html" class="text-link">Published paper</a>
           </div>
         </div>
-      </div>
-
+      </article>
     </div>
-  </div>
+  </section>
 
   <footer>
     <div class="footer-inner">
-      <div>
-        <span class="footer-name">Sandeep Kumar</span>
-        <span class="footer-sub">BS-MS, Biological Sciences · IISER Kolkata</span>
-      </div>
-      <div class="footer-links">
-        <!-- TODO: Replace with your permanent email address -->
-        <a href="mailto:YOUR_PERMANENT_EMAIL@example.com">Email</a>
-        <a href="https://ebird.org/profile/MTk1NzE3OQ/world" target="_blank" rel="noopener">eBird</a>
-        <a href="https://www.instagram.com/ig_sandeep.3/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://x.com/IgnoramusNWords" target="_blank" rel="noopener">X</a>
-        <a href="https://www.linkedin.com/in/sandeep-kumar-414078190/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
+      <span class="footer-name">Sandeep Kumar</span>
+      <span class="footer-meta">BS-MS, Biological Sciences · IISER Kolkata · Hosted on GitHub Pages</span>
     </div>
-    <p class="footer-bottom">Sandeep Kumar · Hosted on GitHub Pages</p>
   </footer>
 
   <script>
@@ -452,22 +329,6 @@
       nl.classList.toggle('open');
       ham.textContent = nl.classList.contains('open') ? '✕' : '☰';
     });
-
-    const ro = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.style.transitionDelay = '0.05s';
-          e.target.classList.add('on');
-        }
-      });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
-
-    window.addEventListener('scroll', () => {
-      document.getElementById('navbar').style.boxShadow =
-        scrollY > 40 ? '0 2px 20px rgba(38, 40, 36, 0.12)' : 'none';
-    });
   </script>
 </body>
-
 </html>
