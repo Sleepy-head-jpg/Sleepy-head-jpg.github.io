@@ -1,34 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CV | Sandeep Kumar</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐦</text></svg>">
-  <link href="https://fonts.googleapis.com/css2?family=Betania+Patmos&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@300&display=swap" rel="stylesheet"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
   <style>
     :root {
       --fd: 'Playfair Display', Georgia, serif;
       --fb: 'Source Serif 4', Georgia, serif;
       --fm: 'DM Mono', monospace;
-      --rose:    #e6dada;
-      --teal:    #274046;
-      --bg:      #141c1e;
-      --surface: #1c2729;
-      --text:    #d8d0cc;
-      --dim:     #7a8c8e;
-      --gold:    #c4922a;
-      --nav: 60px;
+
+      --paper:   #F5F2E9;
+      --forest:  #263E33;
+      --moss:    #829078;
+      --earth:   #A66D43;
+      --ink:     #262824;
+      --surface: #ECE7DA;
+      --muted:   #5B6258;
+      --rule:    rgba(38, 62, 51, 0.14);
+
+      --nav: 62px;
       --max: 1100px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      background: var(--bg); color: var(--text);
-      font-family: var(--fb); font-weight: 300;
-      line-height: 1.75; overflow-x: hidden;
-      height: 100vh; display: flex; flex-direction: column;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--fb);
+      font-weight: 300;
+      font-size: 1.02rem;
+      line-height: 1.8;
+      overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
 
@@ -36,103 +42,238 @@
     nav {
       position: sticky; top: 0; z-index: 100;
       height: var(--nav);
-      background: rgba(20,28,30,0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(230,218,218,0.08);
+      background: rgba(245, 242, 233, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 2.5rem;
-      flex-shrink: 0;
     }
-    .nav-name { font-family: var(--fd); font-size: 1rem; color: var(--rose); letter-spacing: 0.02em; }
-    .nav-links { list-style: none; display: flex; gap: 1.8rem; }
+    .nav-name {
+      font-family: var(--fd);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--forest);
+      letter-spacing: 0.01em;
+    }
+    .nav-links { list-style: none; display: flex; gap: 1.75rem; }
     .nav-links a {
       font-family: var(--fm); font-size: 0.72rem;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--dim);
-      border-bottom: 1px solid transparent; padding-bottom: 2px;
-      transition: color .2s, border-color .2s;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid transparent; padding-bottom: 3px;
+      transition: color 0.2s, border-color 0.2s;
     }
-    .nav-links a:hover { color: var(--rose); }
-    .nav-links a.active { color: var(--rose); border-bottom-color: var(--rose); }
-    .hamburger { display: none; cursor: pointer; font-size: 1.3rem; color: var(--dim); }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--forest);
+      border-bottom-color: var(--earth);
+    }
+    .hamburger { display: none; cursor: pointer; font-size: 1.25rem; color: var(--forest); }
 
-    /* ── CV BAR (slim bar above PDF) ── */
+    /* ── CV BAR ── */
+    .cv-wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 2.5rem 2.5rem 3.5rem;
+    }
     .cv-bar {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0.9rem 2.5rem;
-      border-bottom: 1px solid rgba(230,218,218,0.08);
+      padding: 1rem 1.5rem;
+      border: 1px solid var(--rule);
       background: var(--surface);
-      flex-shrink: 0;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
     }
     .cv-bar-title {
-      font-family: var(--fd); font-size: 1rem;
-      color: var(--rose); font-style: italic;
+      font-family: var(--fd); font-size: 1.15rem;
+      color: var(--forest); font-weight: 400;
     }
-    .cv-bar-right { display: flex; align-items: center; gap: 1.5rem; }
+    .cv-bar-right { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
     .cv-updated {
       font-family: var(--fm); font-size: 0.68rem;
       letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--dim);
+      color: var(--muted);
     }
     .btn-dl {
       font-family: var(--fm); font-size: 0.7rem;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--rose);
-      border: 1px solid rgba(230,218,218,0.25);
-      padding: 0.35rem 0.9rem;
-      transition: all .2s;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--paper);
+      background: var(--forest);
+      border: 1px solid var(--forest);
+      padding: 0.4rem 0.95rem;
+      transition: all 0.2s;
     }
-    .btn-dl:hover { background: var(--rose); color: var(--teal); }
+    .btn-dl:hover {
+      background: transparent;
+      color: var(--forest);
+    }
 
-    /* ── PDF FRAME — fills remaining height ── */
     .pdf-frame {
-      flex: 1;
       width: 100%;
-      border: none;
+      height: 75vh;
+      min-height: 520px;
+      border: 1px solid var(--rule);
       display: block;
-      background: var(--bg);
+      background: var(--surface);
+    }
+
+    /* ── CONTACT BAND ON CV PAGE ── */
+    .cv-contact {
+      margin-top: 2.5rem;
+      padding: 1.75rem;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+    }
+    .cv-contact-label {
+      font-family: var(--fm);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--earth);
+      margin-bottom: 0.4rem;
+    }
+    .cv-contact-title {
+      font-family: var(--fd);
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--forest);
+      margin-bottom: 0.6rem;
+    }
+    .cv-contact-note {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .profile-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .profile-links a {
+      font-family: var(--fm);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--forest);
+      border-bottom: 1px solid var(--earth);
+      padding-bottom: 2px;
+    }
+    .profile-links a:hover { color: var(--earth); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surface);
+      padding: 2.5rem;
+      border-top: 1px solid var(--rule);
+    }
+    .footer-inner {
+      max-width: var(--max); margin: 0 auto;
+      display: flex; justify-content: space-between;
+      align-items: flex-start; gap: 2rem; flex-wrap: wrap;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .footer-name {
+      font-family: var(--fd); font-size: 0.95rem;
+      color: var(--forest); display: block; margin-bottom: 0.2rem;
+    }
+    .footer-sub { font-family: var(--fm); font-size: 0.68rem; color: var(--muted); }
+    .footer-links { display: flex; gap: 1.3rem; flex-wrap: wrap; align-items: center; }
+    .footer-links a {
+      font-family: var(--fm); font-size: 0.72rem;
+      color: var(--forest); border-bottom: 1px solid transparent;
+    }
+    .footer-links a:hover { border-bottom-color: var(--earth); }
+    .footer-bottom {
+      max-width: var(--max); margin: 1.2rem auto 0;
+      font-family: var(--fm); font-size: 0.68rem;
+      color: var(--muted);
     }
 
     /* ── MOBILE ── */
     @media (max-width: 768px) {
-      .nav-links { display: none; position: absolute; top: var(--nav); left: 0; right: 0; background: rgba(20,28,30,0.98); flex-direction: column; padding: 1.5rem 2rem; gap: 1.2rem; border-bottom: 1px solid rgba(230,218,218,0.08); }
+      nav { padding: 0 1.25rem; }
+      .nav-links {
+        display: none; position: absolute; top: var(--nav); left: 0; right: 0;
+        background: var(--paper); flex-direction: column;
+        padding: 1.25rem 1.5rem; gap: 1rem;
+        border-bottom: 1px solid var(--rule);
+      }
       .nav-links.open { display: flex; }
       .hamburger { display: block; }
-      .cv-bar { padding: 0.75rem 1.5rem; flex-wrap: wrap; gap: 0.75rem; }
+      .cv-wrap { padding: 1.75rem 1.25rem 2.5rem; }
+      .pdf-frame { height: 65vh; min-height: 400px; }
+      footer { padding: 2.25rem 1.25rem; }
+      .footer-inner { flex-direction: column; }
     }
   </style>
 </head>
 <body>
 
   <nav id="navbar">
-    <span class="nav-name">Sandeep Kumar</span>
+    <a href="index.html" class="nav-name">Sandeep Kumar</a>
     <ul class="nav-links" id="navLinks">
       <li><a href="index.html">Home</a></li>
-      <li><a href="project.html">Projects</a></li>
+      <li><a href="research.html">Research</a></li>
       <li><a href="publications.html">Publications</a></li>
-      <li><a href="anecdotes.html">Anecdotes</a></li>
-      <li><a href="lens.html">Creative</a></li>
+      <li><a href="field-notes.html">Field Notes</a></li>
+      <li><a href="creative.html">Creative</a></li>
       <li><a href="cv.html" class="active">CV</a></li>
     </ul>
     <span class="hamburger" id="ham">☰</span>
   </nav>
 
-  <!-- slim bar: title + updated date + download -->
-  <div class="cv-bar">
-    <span class="cv-bar-title">Curriculum Vitae — Sandeep Kumar</span>
-    <div class="cv-bar-right">
-      <span class="cv-updated">Last updated: May 2025</span>
-      <a href="https://drive.google.com/uc?export=download&id=1u0bJ4ztAMtoRDEp6xbSfSKDs___6z-tJ" class="btn-dl">↓ Download</a>
+  <main class="cv-wrap">
+    <div class="cv-bar">
+      <span class="cv-bar-title">Curriculum Vitae — Sandeep Kumar</span>
+      <div class="cv-bar-right">
+        <!-- TODO: Update date when you upload your latest CV PDF -->
+        <span class="cv-updated">Last updated: <!-- TODO: Month Year --></span>
+        <!-- Recommended: host a PDF directly in your GitHub Pages repo, e.g. files/Sandeep_Kumar_CV.pdf -->
+        <a href="files/Sandeep_Kumar_CV.pdf" download class="btn-dl">↓ Download PDF</a>
+      </div>
     </div>
-  </div>
 
-  <!-- PDF embed via Google Drive -->
-  <iframe
-    class="pdf-frame"
-    src="https://drive.google.com/file/d/1u0bJ4ztAMtoRDEp6xbSfSKDs___6z-tJ/preview"
-    allow="autoplay"
-    allowfullscreen
-  ></iframe>
+    <!-- Point iframe src to your hosted PDF (e.g. files/Sandeep_Kumar_CV.pdf) so visitors don't hit Drive permissions -->
+    <iframe
+      class="pdf-frame"
+      src="files/Sandeep_Kumar_CV.pdf"
+      title="Sandeep Kumar Curriculum Vitae PDF"
+    ></iframe>
+
+    <section class="cv-contact" id="contact">
+      <p class="cv-contact-label">Contact &amp; Profiles</p>
+      <h2 class="cv-contact-title">Get in touch</h2>
+      <p class="cv-contact-note">
+        <!-- TODO: Replace with your permanent email address -->
+        Email: <a href="mailto:YOUR_PERMANENT_EMAIL@example.com" style="border-bottom:1px solid var(--earth);color:var(--forest);">YOUR_PERMANENT_EMAIL@example.com</a>
+      </p>
+      <div class="profile-links">
+        <!-- TODO: Add active profile URLs where applicable -->
+        <a href="https://ebird.org/profile/MTk1NzE3OQ/world" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.linkedin.com/in/sandeep-kumar-414078190/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://sleepy-head-jpg.github.io/" target="_blank" rel="noopener">Website</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <span class="footer-name">Sandeep Kumar</span>
+        <span class="footer-sub">BS-MS, Biological Sciences · IISER Kolkata</span>
+      </div>
+      <div class="footer-links">
+        <!-- TODO: Replace with your permanent email address -->
+        <a href="mailto:YOUR_PERMANENT_EMAIL@example.com">Email</a>
+        <a href="https://ebird.org/profile/MTk1NzE3OQ/world" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.instagram.com/ig_sandeep.3/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://x.com/IgnoramusNWords" target="_blank" rel="noopener">X</a>
+        <a href="https://www.linkedin.com/in/sandeep-kumar-414078190/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <p class="footer-bottom">Sandeep Kumar · Hosted on GitHub Pages</p>
+  </footer>
 
   <script>
     const ham = document.getElementById('ham');
