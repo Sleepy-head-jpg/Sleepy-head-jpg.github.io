@@ -213,6 +213,32 @@
       font-size: 1.75rem; color: var(--paper);
       background: none; border: none; cursor: pointer;
     }
+
+    /* ── ADDED: Lightbox previous/next arrow buttons ── */
+    .lightbox-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(38, 40, 36, 0.78);
+      color: var(--paper);
+      border: 1px solid rgba(245, 242, 233, 0.25);
+      font-family: var(--fm);
+      font-size: 1rem;
+      width: 42px;
+      height: 42px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-arrow:hover {
+      border-color: var(--earth);
+      color: var(--paper);
+    }
+    .lightbox-prev { left: 1.5rem; }
+    .lightbox-next { right: 1.5rem; }
+    /* ── END ADDED ── */
+
     .lightbox-caption {
       position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
       font-family: var(--fm); font-size: 0.7rem; color: var(--paper);
@@ -243,6 +269,8 @@
       .nav-links.open { display: flex; }
       .hamburger { display: block; }
       .page-header, .filter-bar, .chapter, footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .lightbox-prev { left: 0.75rem; }
+      .lightbox-next { right: 0.75rem; }
     }
     @media (max-width: 480px) { .preview-grid { grid-template-columns: 1fr; } }
   </style>
@@ -359,7 +387,7 @@
     </div>
   </section>
 
- <!-- LIGHTBOX WITH PREV / NEXT ARROWS -->
+  <!-- LIGHTBOX WITH PREV / NEXT ARROWS -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
     <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Close">✕</button>
     <button type="button" class="lightbox-arrow lightbox-prev" onclick="stepLightbox(-1, event)" aria-label="Previous photo">←</button>
@@ -406,18 +434,56 @@
       document.getElementById(panelId).classList.add('active');
     }
 
+    /* ── ADDED: Lightbox arrow & keyboard cycling logic ── */
+    let activeGalleryItems = [];
+    let currentImgIndex = 0;
+
+    function getVisibleGalleryItems() {
+      return Array.from(document.querySelectorAll('.photo-item')).filter(item => {
+        const img = item.querySelector('img');
+        if (!img) return false;
+        const chapter = item.closest('.chapter');
+        const drawer = item.closest('.subfolder-drawer');
+        const panel = item.closest('.subfolder-panel');
+
+        const chapterVisible = !chapter || getComputedStyle(chapter).display !== 'none';
+        const drawerVisible = !drawer || drawer.classList.contains('open');
+        const panelVisible = !panel || panel.classList.contains('active');
+        const itemVisible = getComputedStyle(item).display !== 'none';
+
+        return chapterVisible && drawerVisible && panelVisible && itemVisible;
+      });
+    }
+
+    function renderLightboxAt(index) {
+      if (!activeGalleryItems.length) return;
+      currentImgIndex = (index + activeGalleryItems.length) % activeGalleryItems.length;
+      const item = activeGalleryItems[currentImgIndex];
+      const img = item.querySelector('img');
+      const caption = item.querySelector('.photo-caption');
+
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox-img').alt = img.alt || '';
+      document.getElementById('lightbox-caption').textContent = caption ? caption.textContent : '';
+    }
+
     document.querySelectorAll('.photo-item').forEach(item => {
       item.addEventListener('click', () => {
         const img = item.querySelector('img');
         if (!img) return;
-        const caption = item.querySelector('.photo-caption');
-        document.getElementById('lightbox-img').src = img.src;
-        document.getElementById('lightbox-img').alt = img.alt || '';
-        document.getElementById('lightbox-caption').textContent = caption ? caption.textContent : '';
+        activeGalleryItems = getVisibleGalleryItems();
+        const idx = activeGalleryItems.indexOf(item);
+        renderLightboxAt(idx >= 0 ? idx : 0);
         document.getElementById('lightbox').classList.add('open');
         document.body.style.overflow = 'hidden';
       });
     });
+
+    function stepLightbox(dir, e) {
+      if (e) e.stopPropagation();
+      renderLightboxAt(currentImgIndex + dir);
+    }
+    /* ── END ADDED ── */
 
     function closeLightbox(e) {
       if (e && e.target !== document.getElementById('lightbox') &&
@@ -427,7 +493,12 @@
     }
 
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeLightbox({ target: document.getElementById('lightbox') });
+      const lb = document.getElementById('lightbox');
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox({ target: lb });
+      /* ── ADDED: Left/right arrow key stepping ── */
+      if (e.key === 'ArrowRight') stepLightbox(1);
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
     });
   </script>
 </body>
