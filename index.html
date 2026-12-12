@@ -356,24 +356,65 @@
     .light-link:hover { border-bottom-color: var(--paper); }
 
     /* ── CONTACT BAND ON MAIN PAGE ── */
-    .contact-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      margin-top: 1rem;
+    .contact-band {
+      padding: 2.5rem;
     }
 
-    .contact-link {
+    .contact-row {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-title {
+      font-family: var(--fd);
+      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+      font-weight: 400;
+      color: var(--forest);
+      margin-bottom: 0.45rem;
+    }
+
+    .contact-email-wrap {
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+
+    .contact-email {
       font-family: var(--fm);
-      font-size: 0.74rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-size: 0.76rem;
       color: var(--forest);
       border-bottom: 1px solid var(--earth);
       padding-bottom: 2px;
+      transition: color 0.2s;
     }
 
-    .contact-link:hover { color: var(--earth); }
+    .contact-email:hover {
+      color: var(--earth);
+    }
+
+    .contact-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .social-link {
+      font-family: var(--fm);
+      font-size: 0.74rem;
+      color: var(--forest);
+      text-decoration: none;
+      border-bottom: none;
+      transition: color 0.2s;
+    }
+
+    .social-link:hover {
+      color: var(--earth);
+    }
 
     /* ── FOOTER ── */
     footer {
@@ -508,20 +549,23 @@
     </div>
   </section>
 
-  <section class="band">
-    <div class="band-inner-wide">
-      <p class="sec-label">Recent</p>
-      <h2 class="sec-title">Updates</h2>
-      <ul class="update-list">
-        <li class="update-item">
-          <span class="u-date"><!-- TODO: Date --></span>
-          <span><!-- TODO: Add verified milestone (BS-MS completion or published free-ranging dog paper) --></span>
-        </li>
-        <li class="update-item">
-          <span class="u-date"><!-- TODO: Date --></span>
-          <span><!-- TODO: Add verified research milestone (Eaglenest thesis / TIFR Hyderabad / Young Adventure Program) --></span>
-        </li>
-      </ul>
+  <section class="band contact-band" id="contact">
+    <div class="contact-row">
+      <div>
+        <p class="sec-label">Contact</p>
+        <h2 class="contact-title">Get in touch</h2>
+        <p class="contact-email-wrap">
+          <!-- TODO: Replace with your permanent email address -->
+          Email: <a href="mailto:YOUR_PERMANENT_EMAIL@example.com" class="contact-email">YOUR_PERMANENT_EMAIL@example.com</a>
+        </p>
+      </div>
+
+      <div class="contact-socials">
+        <a href="https://ebird.org/profile/MTk1NzE3OQ/world" target="_blank" rel="noopener" class="social-link">🐦 eBird</a>
+        <a href="https://www.linkedin.com/in/sandeep-kumar-414078190/" target="_blank" rel="noopener" class="social-link">in LinkedIn</a>
+        <a href="https://www.instagram.com/ig_sandeep.3/" target="_blank" rel="noopener" class="social-link">📷 Instagram</a>
+        <a href="https://x.com/IgnoramusNWords" target="_blank" rel="noopener" class="social-link">𝕏 Twitter</a>
+      </div>
     </div>
   </section>
 
