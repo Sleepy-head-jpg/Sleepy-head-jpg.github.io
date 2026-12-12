@@ -5,20 +5,23 @@
   <title>Sandeep Kumar</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Betania+Patmos&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper:  #F5F2E9;
-      --forest: #263E33;
-      --moss:   #829078;
-      --earth:  #A66D43;
-      --ink:    #262824;
-      --surface:#ECE7DA;
-      --muted:  #5C6358;
-      --rule:   rgba(38, 62, 51, 0.14);
+      --paper:   #F5F2E9;
+      --forest:  #263E33;
+      --moss:    #829078;
+      --earth:   #A66D43;
+      --ink:     #262824;
+      --surface: #ECE7DA;
+      --muted:   #5B6258;
+      --rule:    rgba(38, 62, 51, 0.14);
+
+      --fn: 'Betania Patmos', cursive;
       --fd: 'Playfair Display', Georgia, serif;
       --fb: 'Source Serif 4', Georgia, serif;
       --fm: 'DM Mono', monospace;
+
       --max: 1080px;
       --nav: 62px;
     }
@@ -44,8 +47,8 @@
       top: 0;
       z-index: 100;
       height: var(--nav);
-      background: rgba(245, 242, 233, 0.94);
-      backdrop-filter: blur(10px);
+      background: rgba(245, 242, 233, 0.95);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--rule);
       display: flex;
       align-items: center;
@@ -53,12 +56,13 @@
       padding: 0 2.5rem;
     }
 
+    /* Specific font used strictly for your name in header and hero */
     .nav-name {
-      font-family: var(--fd);
-      font-size: 1.05rem;
-      font-weight: 600;
+      font-family: var(--fn);
+      font-size: 1.35rem;
+      font-weight: 400;
       color: var(--forest);
-      letter-spacing: 0.01em;
+      line-height: 1;
     }
 
     .nav-links {
@@ -89,6 +93,8 @@
       cursor: pointer;
       font-size: 1.25rem;
       color: var(--forest);
+      background: none;
+      border: none;
     }
 
     /* ── HERO ── */
@@ -108,14 +114,14 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--earth);
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
     }
 
     .hero-name {
-      font-family: var(--fd);
-      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      font-family: var(--fn);
+      font-size: clamp(2.5rem, 5vw, 3.85rem);
       font-weight: 400;
-      line-height: 1.12;
+      line-height: 1.15;
       color: var(--forest);
       margin-bottom: 1rem;
     }
@@ -123,9 +129,9 @@
     .hero-tagline {
       font-family: var(--fd);
       font-style: italic;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       color: var(--muted);
-      margin-bottom: 1.4rem;
+      margin-bottom: 1.35rem;
     }
 
     .hero-summary {
@@ -145,7 +151,7 @@
 
     .primary-link {
       font-family: var(--fm);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--paper);
@@ -162,13 +168,13 @@
 
     .text-link {
       font-family: var(--fm);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--forest);
       border-bottom: 1px solid var(--moss);
       padding-bottom: 2px;
-      transition: border-color 0.2s, color 0.2s;
+      transition: color 0.2s, border-color 0.2s;
     }
 
     .text-link:hover {
@@ -176,44 +182,45 @@
       border-bottom-color: var(--earth);
     }
 
-    /* ── SLIDESHOW ── */
+    /* ── SLIDESHOW (landscape framing) ── */
     .slideshow {
       width: 100%;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 4 / 3;
       overflow: hidden;
       position: relative;
       background: var(--surface);
       border: 1px solid var(--rule);
     }
 
+    /* LANDSCAPE IMAGE SLOTS: Replace gradients with landscape photos using style="background-image:url('...')" */
     .slide {
       position: absolute;
       inset: 0;
       background-size: cover;
       background-position: center;
       opacity: 0;
-      transition: opacity 1s ease;
+      transition: opacity 0.9s ease;
     }
 
     .slide.active { opacity: 1; }
-    .sl1 { background: linear-gradient(160deg, #263E33, #829078); }
-    .sl2 { background: linear-gradient(160deg, #354E42, #A66D43); }
-    .sl3 { background: linear-gradient(160deg, #262824, #829078); }
-    .sl4 { background: linear-gradient(160deg, #263E33, #5C6358); }
+    .sl1 { background: linear-gradient(155deg, var(--forest), var(--moss)); }
+    .sl2 { background: linear-gradient(155deg, #355244, var(--earth)); }
+    .sl3 { background: linear-gradient(155deg, var(--ink), var(--moss)); }
+    .sl4 { background: linear-gradient(155deg, var(--forest), var(--muted)); }
 
     .slide-caption {
       position: absolute;
       bottom: 0;
       left: 0;
       right: 0;
-      padding: 1rem 1.25rem;
+      padding: 0.9rem 1.15rem;
       background: linear-gradient(to top, rgba(38, 40, 36, 0.78), transparent);
       font-family: var(--fm);
       font-size: 0.66rem;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: var(--paper);
       opacity: 0;
-      transition: opacity 0.8s ease;
+      transition: opacity 0.7s ease;
     }
 
     .slide.active .slide-caption { opacity: 1; }
@@ -244,9 +251,7 @@
       padding: 4rem 2.5rem;
     }
 
-    .band-alt {
-      background: var(--surface);
-    }
+    .band-alt { background: var(--surface); }
 
     .band-inner {
       max-width: 780px;
@@ -272,11 +277,11 @@
       font-size: clamp(1.45rem, 2.4vw, 1.95rem);
       font-weight: 400;
       color: var(--forest);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.4rem;
     }
 
     .body-p {
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.05rem;
       color: var(--ink);
     }
 
@@ -284,7 +289,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 1.5rem;
-      margin-top: 1.5rem;
+      margin-top: 1.4rem;
     }
 
     /* ── UPDATES ── */
@@ -292,9 +297,9 @@
 
     .update-item {
       display: grid;
-      grid-template-columns: 110px 1fr;
+      grid-template-columns: 120px 1fr;
       gap: 1.5rem;
-      padding: 1rem 0;
+      padding: 0.95rem 0;
       border-bottom: 1px solid var(--rule);
       font-size: 0.96rem;
     }
@@ -312,7 +317,7 @@
     .note-box {
       background: var(--forest);
       color: var(--paper);
-      padding: 4rem 2.5rem;
+      padding: 3.75rem 2.5rem;
     }
 
     .note-inner {
@@ -325,22 +330,22 @@
     .note-box blockquote {
       font-family: var(--fd);
       font-style: italic;
-      font-size: clamp(1.15rem, 2vw, 1.55rem);
+      font-size: clamp(1.15rem, 2vw, 1.5rem);
       line-height: 1.65;
       color: var(--paper);
-      margin: 1rem 0 1rem;
+      margin: 0.9rem 0 0.85rem;
     }
 
     .note-meta {
       font-family: var(--fm);
       font-size: 0.72rem;
-      color: rgba(245, 242, 233, 0.7);
-      margin-bottom: 1.5rem;
+      color: rgba(245, 242, 233, 0.75);
+      margin-bottom: 1.35rem;
     }
 
     .light-link {
       font-family: var(--fm);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--paper);
@@ -350,11 +355,31 @@
 
     .light-link:hover { border-bottom-color: var(--paper); }
 
+    /* ── CONTACT BAND ON MAIN PAGE ── */
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .contact-link {
+      font-family: var(--fm);
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--forest);
+      border-bottom: 1px solid var(--earth);
+      padding-bottom: 2px;
+    }
+
+    .contact-link:hover { color: var(--earth); }
+
     /* ── FOOTER ── */
     footer {
       background: var(--surface);
       border-top: 1px solid var(--rule);
-      padding: 2.5rem;
+      padding: 2.25rem 2.5rem;
     }
 
     .footer-inner {
@@ -362,46 +387,18 @@
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 2rem;
+      align-items: center;
+      gap: 1.5rem;
       flex-wrap: wrap;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--rule);
     }
 
     .footer-name {
       font-family: var(--fd);
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--forest);
-      display: block;
-      margin-bottom: 0.2rem;
     }
 
-    .footer-sub {
-      font-family: var(--fm);
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 1.4rem;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .footer-links a {
-      font-family: var(--fm);
-      font-size: 0.72rem;
-      color: var(--forest);
-      border-bottom: 1px solid transparent;
-    }
-
-    .footer-links a:hover { border-bottom-color: var(--earth); }
-
-    .footer-bottom {
-      max-width: var(--max);
-      margin: 1.2rem auto 0;
+    .footer-meta {
       font-family: var(--fm);
       font-size: 0.68rem;
       color: var(--muted);
@@ -430,7 +427,6 @@
         gap: 2rem;
       }
       .hero-right { order: -1; }
-      .slideshow { aspect-ratio: 16 / 10; }
       .band, .note-box, footer { padding: 2.75rem 1.25rem; }
       .update-item { grid-template-columns: 1fr; gap: 0.25rem; }
     }
@@ -448,7 +444,7 @@
       <li><a href="creative.html">Creative</a></li>
       <li><a href="cv.html">CV</a></li>
     </ul>
-    <span class="hamburger" id="ham" aria-label="Toggle navigation">☰</span>
+    <button type="button" class="hamburger" id="ham" aria-label="Toggle navigation">☰</button>
   </nav>
 
   <header class="hero">
@@ -465,11 +461,12 @@
         <a href="cv.html" class="primary-link">Curriculum Vitae</a>
         <a href="research.html" class="text-link">Research</a>
         <a href="publications.html" class="text-link">Publications</a>
+        <a href="#contact" class="text-link">Contact</a>
       </div>
     </div>
 
     <div class="hero-right">
-      <!-- Replace .sl1–.sl4 gradients with real photographs using style="background-image:url('...')" -->
+      <!-- LANDSCAPE SLIDESHOW SLOTS: Replace gradients with landscape photos using style="background-image:url('...')" -->
       <div class="slideshow" id="slideshow">
         <div class="slide sl1 active">
           <div class="slide-caption">Eaglenest Wildlife Sanctuary · Mixed-species flock study</div>
@@ -518,11 +515,11 @@
       <ul class="update-list">
         <li class="update-item">
           <span class="u-date"><!-- TODO: Date --></span>
-          <span><!-- TODO: Add verified milestone (e.g., BS-MS completion or published free-ranging dog paper) --></span>
+          <span><!-- TODO: Add verified milestone (BS-MS completion or published free-ranging dog paper) --></span>
         </li>
         <li class="update-item">
           <span class="u-date"><!-- TODO: Date --></span>
-          <span><!-- TODO: Add verified research milestone (e.g., Eaglenest mixed-species flock thesis / TIFR Hyderabad / Young Adventure Program) --></span>
+          <span><!-- TODO: Add verified research milestone (Eaglenest thesis / TIFR Hyderabad / Young Adventure Program) --></span>
         </li>
       </ul>
     </div>
@@ -540,23 +537,29 @@
     </div>
   </section>
 
-  <footer id="contact">
-    <div class="footer-inner">
-      <div>
-        <span class="footer-name">Sandeep Kumar</span>
-        <span class="footer-sub">BS-MS, Biological Sciences · IISER Kolkata</span>
-      </div>
-      <div class="footer-links">
-        <!-- TODO: Replace expiring IISER email with a permanent email address -->
-        <a href="mailto:YOUR_PERMANENT_EMAIL@example.com">Email</a>
-        <a href="https://ebird.org/profile/MTk1NzE3OQ/world" target="_blank" rel="noopener">eBird</a>
-        <a href="https://www.instagram.com/ig_sandeep.3/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://x.com/IgnoramusNWords" target="_blank" rel="noopener">X</a>
-        <a href="https://www.linkedin.com/in/sandeep-kumar-414078190/" target="_blank" rel="noopener">LinkedIn</a>
-        <!-- TODO: Add ORCID, Google Scholar, and GitHub links here if active -->
+  <section class="band" id="contact">
+    <div class="band-inner">
+      <p class="sec-label">Contact</p>
+      <h2 class="sec-title">Get in touch</h2>
+      <p class="body-p">
+        <!-- TODO: Replace with your permanent email address -->
+        Email: <a href="mailto:YOUR_PERMANENT_EMAIL@example.com" class="contact-link">YOUR_PERMANENT_EMAIL@example.com</a>
+      </p>
+      <div class="contact-grid">
+        <!-- TODO: Add ORCID, Google Scholar, and GitHub links where active -->
+        <a href="https://ebird.org/profile/MTk1NzE3OQ/world" target="_blank" rel="noopener" class="contact-link">eBird</a>
+        <a href="https://www.linkedin.com/in/sandeep-kumar-414078190/" target="_blank" rel="noopener" class="contact-link">LinkedIn</a>
+        <a href="https://www.instagram.com/ig_sandeep.3/" target="_blank" rel="noopener" class="contact-link">Instagram</a>
+        <a href="https://x.com/IgnoramusNWords" target="_blank" rel="noopener" class="contact-link">X</a>
       </div>
     </div>
-    <p class="footer-bottom">Sandeep Kumar · Hosted on GitHub Pages</p>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-name">Sandeep Kumar</span>
+      <span class="footer-meta">BS-MS, Biological Sciences · IISER Kolkata · Hosted on GitHub Pages</span>
+    </div>
   </footer>
 
   <script>
