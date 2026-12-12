@@ -1,15 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
-  
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projects | Sandeep Kumar</title>
+  <title>Research | Sandeep Kumar</title>
   <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦥</text></svg>">
-  <!-- Betania Patmos added -->
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
   <link
-    href="https://fonts.googleapis.com/css2?family=Betania+Patmos&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@300&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@300&display=swap"
     rel="stylesheet" />
   <style>
     :root {
@@ -17,14 +16,15 @@
       --fb: 'Source Serif 4', Georgia, serif;
       --fm: 'DM Mono', monospace;
 
-      /* ── Palette — synced exactly with index.html ── */
-      --rose:    #e6dada;
-      --teal:    #274046;
-      --bg:      #141c1e;
-      --surface: #1c2729;
-      --text:    #d8d0cc;
-      --dim:     #7a8c8e;
-      --gold:    #c4922a;
+      /* ── Palette: Paper, Forest, Moss, Earth, Ink ── */
+      --paper:   #F5F2E9;
+      --forest:  #263E33;
+      --moss:    #829078;
+      --earth:   #A66D43;
+      --ink:     #262824;
+      --surface: #ECE7DA;
+      --muted:   #5B6258;
+      --rule:    rgba(38, 62, 51, 0.14);
 
       --nav: 60px;
       --max: 1100px;
@@ -34,8 +34,8 @@
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--bg);
-      color: var(--text);
+      background: var(--paper);
+      color: var(--ink);
       font-family: var(--fb);
       font-weight: 300;
       line-height: 1.75;
@@ -45,13 +45,13 @@
     a { color: inherit; text-decoration: none; }
     img { display: block; width: 100%; }
 
-    /* ── NAV — synced with index.html ── */
+    /* ── NAV ── */
     nav {
       position: sticky; top: 0; z-index: 100;
       height: var(--nav);
-      background: rgba(20,28,30,0.92);
+      background: rgba(245, 242, 233, 0.94);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(230,218,218,0.08);
+      border-bottom: 1px solid var(--rule);
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 2.5rem;
     }
@@ -59,7 +59,7 @@
     .nav-name {
       font-family: var(--fd);
       font-size: 1rem;
-      color: var(--rose);
+      color: var(--forest);
       letter-spacing: 0.02em;
     }
 
@@ -67,26 +67,25 @@
     .nav-links a {
       font-family: var(--fm); font-size: 0.72rem;
       letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--dim);
+      color: var(--muted);
       border-bottom: 1px solid transparent; padding-bottom: 2px;
       transition: color .2s, border-color .2s;
     }
-    .nav-links a:hover { color: var(--rose); }
-    .nav-links a.active { color: var(--rose); border-bottom-color: var(--rose); }
-    .hamburger { display: none; cursor: pointer; font-size: 1.3rem; color: var(--dim); }
+    .nav-links a:hover { color: var(--forest); }
+    .nav-links a.active { color: var(--forest); border-bottom-color: var(--earth); }
+    .hamburger { display: none; cursor: pointer; font-size: 1.3rem; color: var(--forest); }
 
-    /* ── PAGE HEADER — rose→teal gradient matching index hero palette ── */
+    /* ── PAGE HEADER ── */
     .page-header {
       padding: 5rem 2.5rem 3.5rem;
-      background: linear-gradient(160deg, #e6dada 0%, #b8a8b0 25%, #4a6068 60%, #274046 100%);
+      background: linear-gradient(155deg, var(--forest) 0%, #345244 55%, var(--earth) 100%);
       position: relative;
     }
-    /* fade into --bg at bottom, matching index hero */
     .page-header::after {
       content: '';
       position: absolute; bottom: 0; left: 0; right: 0;
-      height: 120px;
-      background: linear-gradient(to bottom, transparent, var(--bg));
+      height: 110px;
+      background: linear-gradient(to bottom, transparent, var(--paper));
       pointer-events: none;
     }
     .page-header-inner {
@@ -98,25 +97,25 @@
     .page-eyebrow {
       font-family: var(--fm); font-size: 0.68rem;
       letter-spacing: 0.22em; text-transform: uppercase;
-      color: rgba(230,218,218,0.5); margin-bottom: 0.75rem;
+      color: rgba(245, 242, 233, 0.75); margin-bottom: 0.75rem;
     }
 
     .page-title {
       font-family: var(--fd);
       font-size: clamp(2rem, 4vw, 3rem);
-      color: #f5f0ee;
+      color: var(--paper);
       font-weight: 400;
       line-height: 1.1; margin-bottom: 1rem;
     }
     .page-title em {
       font-style: italic;
-      color: rgba(245,240,238,0.75);
+      color: rgba(245, 242, 233, 0.85);
     }
 
     .page-desc {
       font-family: var(--fb);
       font-size: 0.98rem;
-      color: rgba(245,240,238,0.65);
+      color: rgba(245, 242, 233, 0.85);
       max-width: 560px;
       line-height: 1.8;
       font-style: italic;
@@ -129,47 +128,50 @@
       padding: 4rem 2.5rem;
     }
     .section + .section {
-      border-top: 1px solid rgba(230,218,218,0.06);
+      border-top: 1px solid var(--rule);
     }
 
     .section-eyebrow {
       font-family: var(--fm); font-size: 0.68rem;
       letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--dim); margin-bottom: 0.5rem;
+      color: var(--earth); margin-bottom: 0.5rem;
     }
     .section-title {
       font-family: var(--fd);
       font-size: clamp(1.3rem, 2.5vw, 1.9rem);
-      color: var(--rose); font-weight: 400;
+      color: var(--forest); font-weight: 400;
       margin-bottom: 2.5rem; line-height: 1.2;
     }
     .section-title em { font-style: italic; }
 
-    /* ── CURRENT PROJECT CARDS ── */
+    /* ── CURRENT / FEATURED CARDS (2-column layout) ── */
     .grid-current {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
-      gap: 2px;
+      gap: 1.5rem;
     }
 
     .card-current {
       display: flex; flex-direction: column;
       background: var(--surface);
-      border: 1px solid rgba(230,218,218,0.08);
+      border: 1px solid var(--rule);
       overflow: hidden;
-      transition: box-shadow .3s ease;
+      transition: transform .25s ease, box-shadow .25s ease;
     }
-    .card-current:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+    .card-current:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(38, 40, 36, 0.08);
+    }
 
+    /* Landscape image slots (16:9 horizontal framing) — swap background-image with landscape photos */
     .card-img {
       width: 100%; aspect-ratio: 16/9;
       background-size: cover; background-position: center;
     }
-    .img-1 { background: linear-gradient(135deg, var(--teal), #1a2e1b); }
-    .img-2 { background: linear-gradient(135deg, var(--teal), #1a2838); }
-    .img-3 { background: linear-gradient(135deg, var(--teal), #2e2218); }
-    .img-4 { background: linear-gradient(135deg, var(--teal), #1e2e1a); }
-    .img-5 { background: linear-gradient(135deg, var(--teal), #2e1a2a); }
+    .img-1 { background: linear-gradient(135deg, var(--forest), var(--moss)); }
+    .img-2 { background: linear-gradient(135deg, #355244, var(--earth)); }
+    .img-3 { background: linear-gradient(135deg, var(--ink), var(--moss)); }
+    .img-4 { background: linear-gradient(135deg, var(--earth), var(--forest)); }
 
     .card-body {
       padding: 1.75rem; flex: 1;
@@ -179,17 +181,17 @@
     .card-tag {
       font-family: var(--fm); font-size: 0.68rem;
       letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--dim);
+      color: var(--muted);
     }
-    .card-tag .dot { color: var(--gold); margin: 0 0.3rem; }
+    .card-tag .dot { color: var(--earth); margin: 0 0.3rem; }
 
     .card-current h3 {
       font-family: var(--fd); font-size: 1.25rem;
-      color: var(--rose); font-weight: 400;
+      color: var(--forest); font-weight: 400;
       line-height: 1.3; margin: 0.2rem 0 0.5rem;
     }
     .card-current p {
-      font-size: 0.9rem; color: var(--text);
+      font-size: 0.92rem; color: var(--ink);
       line-height: 1.75; flex: 1;
     }
 
@@ -200,75 +202,77 @@
     .card-link {
       font-family: var(--fm); font-size: 0.72rem;
       letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--gold); border-bottom: 1px solid currentColor;
-      padding-bottom: 2px; transition: color .2s;
+      color: var(--forest); border-bottom: 1px solid var(--earth);
+      padding-bottom: 2px; transition: color .2s, border-color .2s;
     }
-    .card-link:hover { color: var(--rose); }
+    .card-link:hover { color: var(--earth); }
 
     .status-dot {
       display: inline-flex; align-items: center; gap: 0.4rem;
       font-family: var(--fm); font-size: 0.67rem;
       letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--dim);
+      color: var(--muted);
     }
     .status-dot::before {
       content: ''; width: 6px; height: 6px; border-radius: 50%;
-      background: var(--gold); animation: pulse 2s infinite;
+      background: var(--earth); animation: pulse 2s infinite;
     }
     @keyframes pulse {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.3; }
+      50% { opacity: 0.35; }
     }
 
-    /* ── PAST PROJECT CARDS ── */
+    /* ── PAST / EARLIER PROJECT CARDS (stacked row layout) ── */
     .grid-past { display: flex; flex-direction: column; gap: 0; }
 
     .card-past {
-      display: grid; grid-template-columns: 240px 1fr;
-      border: 1px solid rgba(230,218,218,0.06);
+      display: grid; grid-template-columns: 280px 1fr;
+      border: 1px solid var(--rule);
       border-top: none; overflow: hidden;
       transition: background .25s ease;
       background: var(--surface);
     }
-    .grid-past .card-past:first-child { border-top: 1px solid rgba(230,218,218,0.06); }
-    .card-past:hover { background: rgba(28,39,41,0.8); }
-    .card-past .card-img { aspect-ratio: unset; min-height: 180px; height: 100%; }
+    .grid-past .card-past:first-child { border-top: 1px solid var(--rule); }
+    .card-past:hover { background: #E6E0D0; }
+
+    /* Landscape thumbnail slot (wider horizontal ratio) — replace with landscape photo */
+    .card-past .card-img { aspect-ratio: 16/10; min-height: 175px; height: 100%; }
     .card-past .card-body { padding: 1.5rem 1.75rem; gap: 0.3rem; }
     .card-past h3 {
-      font-family: var(--fd); font-size: 1.1rem;
-      color: var(--rose); font-weight: 400; line-height: 1.3;
+      font-family: var(--fd); font-size: 1.12rem;
+      color: var(--forest); font-weight: 400; line-height: 1.3;
       margin: 0.2rem 0 0.4rem;
     }
-    .card-past p { font-size: 0.88rem; color: var(--text); line-height: 1.7; }
+    .card-past p { font-size: 0.9rem; color: var(--ink); line-height: 1.7; }
 
-    /* ── FOOTER — synced with index.html ── */
+    /* ── FOOTER ── */
     footer {
-      background: #0e1517;
+      background: var(--surface);
       padding: 2.5rem 2.5rem 1.5rem;
-      border-top: 1px solid rgba(230,218,218,0.06);
+      border-top: 1px solid var(--rule);
     }
     .footer-inner {
       max-width: var(--max); margin: 0 auto;
       display: flex; justify-content: space-between;
       align-items: flex-start; gap: 2rem; flex-wrap: wrap;
       padding-bottom: 1.5rem;
-      border-bottom: 1px solid rgba(230,218,218,0.06);
+      border-bottom: 1px solid var(--rule);
     }
     .footer-name {
       font-family: var(--fd); font-size: 0.95rem;
-      color: var(--rose); display: block; margin-bottom: 0.2rem;
+      color: var(--forest); display: block; margin-bottom: 0.2rem;
     }
-    .footer-sub { font-family: var(--fm); font-size: 0.68rem; color: var(--dim); }
+    .footer-sub { font-family: var(--fm); font-size: 0.68rem; color: var(--muted); }
     .footer-links { display: flex; gap: 1.25rem; flex-wrap: wrap; align-items: center; }
     .footer-links a {
       font-family: var(--fm); font-size: 0.7rem;
-      color: var(--dim); transition: color .2s;
+      color: var(--muted); transition: color .2s;
     }
-    .footer-links a:hover { color: var(--rose); }
+    .footer-links a:hover { color: var(--forest); }
     .footer-bottom {
       max-width: var(--max); margin: 1.25rem auto 0;
-      font-family: var(--fm); font-size: 0.62rem;
-      color: rgba(230,218,218,0.18); text-align: center;
+      font-family: var(--fm); font-size: 0.64rem;
+      color: var(--muted); text-align: center;
     }
 
     /* ── ANIMATIONS ── */
@@ -277,7 +281,11 @@
 
     /* ── MOBILE ── */
     @media (max-width: 768px) {
-      .nav-links { display: none; position: absolute; top: var(--nav); left: 0; right: 0; background: rgba(20,28,30,0.98); flex-direction: column; padding: 1.5rem 2rem; gap: 1.2rem; border-bottom: 1px solid rgba(230,218,218,0.08); }
+      .nav-links {
+        display: none; position: absolute; top: var(--nav); left: 0; right: 0;
+        background: var(--paper); flex-direction: column; padding: 1.5rem 2rem;
+        gap: 1.2rem; border-bottom: 1px solid var(--rule);
+      }
       .nav-links.open { display: flex; }
       .hamburger { display: block; }
       .page-header { padding: 3rem 1.5rem 2.5rem; }
@@ -297,10 +305,10 @@
     <span class="nav-name">Sandeep Kumar</span>
     <ul class="nav-links" id="navLinks">
       <li><a href="index.html">Home</a></li>
-      <li><a href="project.html" class="active">Projects</a></li>
+      <li><a href="research.html" class="active">Research</a></li>
       <li><a href="publications.html">Publications</a></li>
-      <li><a href="anecdotes.html">Anecdotes</a></li>
-      <li><a href="lens.html">Creative</a></li>
+      <li><a href="field-notes.html">Field Notes</a></li>
+      <li><a href="creative.html">Creative</a></li>
       <li><a href="cv.html">CV</a></li>
     </ul>
     <span class="hamburger" id="ham">☰</span>
@@ -315,51 +323,54 @@
     </div>
   </div>
 
-  <!-- CURRENT PROJECTS -->
+  <!-- FEATURED / RECENT RESEARCH (2-column grid) -->
   <div class="section">
-    <p class="section-eyebrow">Ongoing</p>
-    <h2 class="section-title">Current <em>Projects</em></h2>
+    <p class="section-eyebrow">Recent &amp; Thesis</p>
+    <h2 class="section-title">Featured <em>Projects</em></h2>
 
     <div class="grid-current">
 
       <div class="card-current reveal">
+        <!-- LANDSCAPE IMAGE SLOT (16:9 ratio): Replace gradient with a horizontal/landscape photo, e.g.:
+             <div class="card-img img-1" style="background-image: url('images/eaglenest-landscape.jpg');"></div> -->
         <div class="card-img img-1"></div>
         <div class="card-body">
           <div style="display:flex;justify-content:space-between;align-items:flex-start">
-            <span class="card-tag">Community Ecology <span class="dot">·</span> 2024 – Ongoing</span>
-            <span class="status-dot">Active</span>
+            <span class="card-tag">Community &amp; Functional Ecology <span class="dot">·</span> Eaglenest</span>
+            <span class="status-dot">Thesis</span>
           </div>
-          <h3>Himalayan Mixed-Species Flock Dynamics</h3>
+          <h3>Mixed-Species Bird Flocks Across an Elevational Gradient</h3>
           <p>
-            How do birds of different species flock together in Himalayan oak forests —
-            and what does the structure of those flocks reveal about ecosystem health?
-            I'm tracking flock composition, nuclear species identity, and how forest
-            disturbance reshapes these communities across an elevational gradient.
+            <!-- TODO: Add your master's thesis summary (species associations, functional traits, ecological networks, and elevation in Eaglenest Wildlife Sanctuary). -->
+            Master's research investigating mixed-species bird flocks across an elevational
+            gradient in Eaglenest Wildlife Sanctuary, Eastern Himalayas.
           </p>
           <div class="card-links">
-            <a href="project-flocks.html" class="card-link">Read more →</a>
-            <a href="publications.html" class="card-link">Related publications →</a>
+            <!-- TODO: Create and upload project-eaglenest.html when ready -->
+            <a href="project-eaglenest.html" class="card-link">Read more →</a>
+            <a href="publications.html" class="card-link">Publications →</a>
           </div>
         </div>
       </div>
 
       <div class="card-current reveal">
+        <!-- LANDSCAPE IMAGE SLOT (16:9 ratio): Replace gradient with a horizontal/landscape photo, e.g.:
+             <div class="card-img img-2" style="background-image: url('images/tifr-landscape.jpg');"></div> -->
         <div class="card-img img-2"></div>
         <div class="card-body">
           <div style="display:flex;justify-content:space-between;align-items:flex-start">
-            <span class="card-tag">Geospatial Ecology <span class="dot">·</span> 2024 – Ongoing</span>
-            <span class="status-dot">Active</span>
+            <span class="card-tag">Geospatial &amp; Landscape <span class="dot">·</span> Summer 2024</span>
+            <span class="status-dot">TIFR Hyderabad</span>
           </div>
-          <h3>Habitat Corridor Mapping in a Montane Landscape</h3>
+          <h3>Environmental Variability and Land-Use Change</h3>
           <p>
-            Using multi-temporal Landsat and Sentinel-2 imagery to delineate functional
-            habitat corridors across fragmented montane forest. The goal is to identify
-            connectivity hotspots that don't show up in ground-level surveys —
-            invisible infrastructure the landscape depends on.
+            <!-- TODO: Add your summary of geospatial sampling, weather patterns, remote sensing, and landscape change at TIFR Hyderabad. -->
+            Investigating environmental variability and land-use change using geospatial
+            sampling, weather patterns, and remote sensing.
           </p>
           <div class="card-links">
-            <a href="project-behaviour.html" class="card-link">Read more →</a>
-            <a href="publications.html" class="card-link">Related publications →</a>
+            <!-- TODO: Create and upload project-tifr.html when ready -->
+            <a href="project-tifr.html" class="card-link">Read more →</a>
           </div>
         </div>
       </div>
@@ -367,57 +378,48 @@
     </div>
   </div>
 
-  <!-- PAST PROJECTS -->
+  <!-- EARLIER RESEARCH (stacked row cards) -->
   <div class="section">
-    <p class="section-eyebrow">Completed</p>
+    <p class="section-eyebrow">Earlier Work</p>
     <h2 class="section-title">Past <em>Projects</em></h2>
 
     <div class="grid-past">
 
       <div class="card-past reveal">
+        <!-- LANDSCAPE IMAGE SLOT (horizontal/16:10 ratio): Replace gradient with a landscape photo, e.g.:
+             <div class="card-img img-3" style="background-image: url('images/purple-frog-landscape.jpg');"></div> -->
         <div class="card-img img-3"></div>
         <div class="card-body">
-          <span class="card-tag">Animal Behaviour <span class="dot">·</span> May – Dec 2023</span>
-          <h3>Watching Animals Watch Each Other</h3>
+          <span class="card-tag">Biogeography <span class="dot">·</span> Young Adventure Program · 2023</span>
+          <h3>Species Distribution Modelling of the Purple Frog</h3>
           <p>
-            Eight months studying how prey species respond to predator presence —
-            and to each other. Focused on vigilance behaviour and interspecific
-            information use in a multi-predator landscape.
+            <!-- TODO: Add your summary of climatic variables, GBIF, WorldClim, and MaxEnt modelling. -->
+            Exploring habitat and climatic distribution patterns of the purple frog using
+            occurrence data, climatic layers, and distribution modelling.
           </p>
           <div class="card-links">
-            <a href="project-behaviour.html" class="card-link">Read more →</a>
+            <!-- TODO: Create and upload project-purple-frog.html when ready -->
+            <a href="project-purple-frog.html" class="card-link">Read more →</a>
           </div>
         </div>
       </div>
 
       <div class="card-past reveal">
+        <!-- LANDSCAPE IMAGE SLOT (horizontal/16:10 ratio): Replace gradient with a landscape photo, e.g.:
+             <div class="card-img img-4" style="background-image: url('images/dogs-landscape.jpg');"></div> -->
         <div class="card-img img-4"></div>
         <div class="card-body">
-          <span class="card-tag">Natural Resource Management <span class="dot">·</span> Jun – Dec 2023</span>
-          <h3>Forest Community Livelihoods &amp; Wildlife Conflict</h3>
+          <span class="card-tag">Behavioural Ecology <span class="dot">·</span> IISER Kolkata</span>
+          <h3>Colour Preferences in Free-Ranging Dogs</h3>
           <p>
-            Worked with local forest-dependent communities to document human–wildlife
-            interactions and resource use patterns. Part of a broader NRM study
-            in collaboration with the state forest department.
+            <!-- TODO: Add your summary of behavioural experiments and environmental influences on colour preferences. -->
+            Behavioural study examining visual and colour preferences in free-ranging
+            dogs and how environmental context shapes choices.
           </p>
           <div class="card-links">
-            <a href="#" class="card-link">Read more →</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="card-past reveal">
-        <div class="card-img img-5"></div>
-        <div class="card-body">
-          <span class="card-tag">Bird DNA <span class="dot">·</span> Dec 2021 – Mar 2022</span>
-          <h3>DNA Extraction from Bird Feathers</h3>
-          <p>
-            Standardised a protocol for DNA extraction and purification from bird
-            feathers to support phylogenetic and sequencing analysis. First lab project,
-            first lesson in how much can go wrong before anything goes right.
-          </p>
-          <div class="card-links">
-            <a href="#" class="card-link">Read more →</a>
+            <!-- TODO: Create and upload project-dogs.html when ready -->
+            <a href="project-dogs.html" class="card-link">Read more →</a>
+            <a href="publications.html" class="card-link">Published paper →</a>
           </div>
         </div>
       </div>
@@ -429,16 +431,18 @@
     <div class="footer-inner">
       <div>
         <span class="footer-name">Sandeep Kumar</span>
-        <span class="footer-sub">Ecologist · Naturalist · Photographer</span>
+        <span class="footer-sub">BS-MS, Biological Sciences · IISER Kolkata</span>
       </div>
       <div class="footer-links">
-        <a href="mailto:sk21ms053@iiserkol.ac.in">✉ Email</a>
-        <a href="https://ebird.org/profile/MTk1NzE3OQ/world" target="_blank">🐦 eBird</a>
-        <a href="https://www.instagram.com/ig_sandeep.3/" target="_blank">📷 Instagram</a>
-        <a href="https://x.com/IgnoramusNWords" target="_blank">𝕏 Twitter</a>
+        <!-- TODO: Replace with your permanent email address -->
+        <a href="mailto:YOUR_PERMANENT_EMAIL@example.com">Email</a>
+        <a href="https://ebird.org/profile/MTk1NzE3OQ/world" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.instagram.com/ig_sandeep.3/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://x.com/IgnoramusNWords" target="_blank" rel="noopener">X</a>
+        <a href="https://www.linkedin.com/in/sandeep-kumar-414078190/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
-    <p class="footer-bottom">Built with curiosity · Hosted free on GitHub Pages</p>
+    <p class="footer-bottom">Sandeep Kumar · Hosted on GitHub Pages</p>
   </footer>
 
   <script>
@@ -461,7 +465,7 @@
 
     window.addEventListener('scroll', () => {
       document.getElementById('navbar').style.boxShadow =
-        scrollY > 40 ? '0 2px 20px rgba(0,0,0,0.3)' : 'none';
+        scrollY > 40 ? '0 2px 20px rgba(38, 40, 36, 0.12)' : 'none';
     });
   </script>
 </body>
